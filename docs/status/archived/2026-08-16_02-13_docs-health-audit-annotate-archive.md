@@ -119,7 +119,7 @@ routed to the live TODO_LIST._
    ~~raw `|`, a guessed table cell ("Todos untyped string" vs the actual~~
    ~~"untyped JSON string"), a RELEASING edit that swallowed a blank line~~
    ~~between numbered items (caught on read-back), and a wrong grep pattern~~
-   ~~when counting my own resolution markers (`| done \` vs`done at \`).~~
+   ~~when counting my own resolution markers (`| done \` vs `done at \`).~~
    ~~All self-caught, zero repo damage — all preventable by View-before-edit,~~
    ~~every single time.~~
 2. ~~**Wrote a rule, then immediately skirted it**: I widened the AGENTS~~ done (closed post-hoc (PASS) — the ANY-source-change rule now lives in AGENTS.md)

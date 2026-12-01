@@ -202,7 +202,7 @@ messages.go:90 / types.go:80 on the current tree.
 6. **Filing-loop closure**: when a ledger row is added, teach
    `check-upstream-status.sh` about the thread in the same change.
 7. **Draft-then-edit**: write long doc prose into the file with `write`/
-   heredoc once, then surgical `edit`s — fewer mismatch rounds.
+   heredoc once, then surgical `edit` calls — fewer mismatch rounds.
 8. **Verify claims about "the gate is broken" with a falsification run**
    (the scratch-tree lint test) — that worked well and should be the
    standard for "X commit broke Y" claims.

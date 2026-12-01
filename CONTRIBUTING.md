@@ -40,7 +40,7 @@ The Nix package vendors dependencies and pins their hash in `flake.nix`
 re-derived: run `nix build .#default`, copy the `got:` sha256 from the error
 into `flake.nix`, build again. `scripts/check-vendor-hash.sh` fails fast in
 CI when the two drift apart. Also note the Nix source filter ignores
-untracked files — a new `.go` file that was never `git add`ed produces
+untracked files — a new `.go` file that was never staged with `git add` produces
 misleading "undefined:" build errors inside `nix flake check`.
 
 ### Benchmarks
