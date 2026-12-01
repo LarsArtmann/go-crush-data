@@ -33,47 +33,13 @@ go test -cover ./...         # coverage number for FEATURES.md (docs-health cade
 
 ## Upstream verification cadence
 
-On every new charmbracelet/crush **stable** release (not nightly):
-
-1. bump `crush_ref`/`crush_sha` at the top of `scripts/check-upstream-drift.sh`
-   to the new tag/commit,
-2. run the script (clones the pinned release and diffs its non-initial
-   migrations against the guard list in `schema_drift_test.go`),
-3. on drift: probe or document-exempt every new column/table, extend the
-   guard list, re-run `go test -run TestUpstreamMigrationColumnsAreProbedOrExempt .`,
-4. re-run the real-data sweeps (`TestAllAPIOnRealDatabase` on the largest
-   local registry DB, plus the parts-discriminator census:
-   `CRUSH_DATA_REAL_REGISTRY=<global dir> go test -run
-   TestPartDiscriminatorsCensusRegistry -timeout 45m .` — 45m because
-   contention from a running indexer makes per-DB 60s skips accumulate;
-   a 30m run sank that way on 2026-09-08) and update the
-   last-verified tag below,
-5. refresh the schema snapshot and its doc:
-   `go run ./scripts/genschema -migrations <clone>/internal/db/migrations
-   > docs/storage-schema-<version>.sql`(rename to the new version), extend
-   the fixture DDL until`TestFixtureSchemaMatchesUpstreamSnapshot`passes,
-   and update`docs/storage-schema-<version>.md`.
-
-A weekly CI job (`.github/workflows/upstream-drift.yml`) runs the drift
-script, and its `release-notice` job opens a tracking issue automatically
-when a new stable release lands — the cadence has a trigger, not just a
-memory.
-
-Last verified: **v0.99.0 @ e38655a** (2026-11-04, cadence run for issues
-#2/#4/#5/#6/#8/#10/#11 — pin jumped v0.92.0 → v0.99.0 in one pass). Drift
-found and handled: 4 prism columns + sessions.channel (promoted to probed,
-read API: `Message.Prism*`, `Session.Channel` — the CHANGELOG's `[0.6.0]` section), 2
-MCP config tables (document-exempt, unread), 1 index-only migration
-(invisible to the extractor by design), and the initial migration's
-timestamp comments CORRECTED upstream in v0.93.1 — exactly our crush#3576
-fix shipping (diff v0.92.0..v0.93.1 is comment-only; the initial migration
-is otherwise stable since project start, so one pin covers every DB version
-in between). Parts envelope re-verified in source at e38655a: same 8
-discriminators; todos shape unchanged (content/status/active_form). The
-weekly CI job also self-tests the guard (`--self-test`) and diffs the
-generated schema snapshot.
-
-Optional: `CRUSH_DATA_REAL_DATA_DIR=<dir> go test -run 'TestAllAPIOnRealDatabase|TestStatsParityWithCrushDailySQLOnRealDatabase|TestPartDiscriminatorsCensusShape'` opens a real crush.db read-only (`TestAllAPIOnRealDatabase` sweeps every read API; its Stats is day-filtered by design — all-time Stats DISTINCTs the whole messages table and starves on production-sized DBs under a live writer; skipped under `-short`). Or run everything at once via `scripts/verify-all.sh`. Re-run after ANY source change — not just scan/probe code (a stats.go ORDER BY once changed real-read behavior).
+On every new charmbracelet/crush **stable** release: bump the pin at the top
+of `scripts/check-upstream-drift.sh`, run it, probe or document-exempt every
+new column/table, re-run the real-data sweeps, and refresh the schema
+snapshot. The full step list lives in
+[`docs/dev/upstream-verification.md`](docs/dev/upstream-verification.md).
+Last verified: **v0.104.0 @ cb76d94d** (2026-12-01: `messages.model_name`,
+`disabled_skills`/`enabled_skills`, and the `sub_agent_report` part).
 
 ## Docs-health cadence (T33)
 
@@ -204,168 +170,28 @@ fmt.Print calls, and never put `package main` files in the repo root
 
 ## Tooling gotchas
 
-- **go.sum and flake.nix vendorHash are coupled**: refreshing dependencies
-  without updating `vendorHash` breaks `nix flake check` (bit twice:
-  2026-08 dependency refresh, and 2026-09-08 when a daemon-split
-  `go mod tidy` (`214bb22`) changed the module set without a hash bump —
-  caught by CI, fixed from the mismatch error's "got:" value).
-  `scripts/check-vendor-hash.sh` FAILS on local working-tree drift but is
-  ADVISORY in CI (`BASE_REV` arg): the range heuristic fires on real
-  drift AND on vendor-set-neutral go.mod edits, so only the nix flake CI
-  job proves it.
-- **The flake pins the Go toolchain explicitly (`pkgs.go_1_27`), and it has
-  to**: `nixpkgs`' default `go` is 1.26.8 while go.mod's floor is `go 1.27`,
-  and every nix surface runs with `GOTOOLCHAIN=local`, so a missing pin fails
-  hard ("go.mod requires go >= 1.27") rather than downloading a toolchain.
-  The pin covers the devShell, the `test`/`lint` apps, AND
-  `buildGoModule` (via `.override { go = ... }`) — the package build has its
-  own go-modules layer. Symptom history: a 2026-10-01 daemon commit raised
-  the go directive alone and broke `nix flake check`, `nix develop`,
-  `nix run .#test` and `nix run .#lint` for two weeks unnoticed; BuildFlow's
-  `go-version-auto-configure` provider detects exactly this drift
-  (`buildflow -s go-version-auto-configure`, may be run in this
-  non-BuildFlow-covered repo) and its suggestion was the fix applied on
-  2026-10-15. Whenever `go.mod`'s floor moves, move the flake pins with it in
-  the same commit, then repair `vendorHash`.
-- **`github.com/gobwas/glob` must stay at v0.2.3** — and nothing imports it:
-  it is in go.mod only because `go tool golangci-lint` builds from this
-  module's own dependency graph, and the linters golangci-lint pins
-  (`depguard` v2.2.1, through golangci-lint v2.14.0) use the `glob.Glob`
-  interface that glob v1.0.0 removed. Bumping it to v1.0.0 makes
-  `go tool golangci-lint` fail to compile ("undefined: glob.Glob") — a red
-  lint leg with no hint in our own code. Seen 2026-10-05 → 2026-10-15; the
-  commit message described it as a harmless indirect bump because `go build`
-  never compiles the tool.
-- **CI's coverage gate measures the library package only** (`-coverpkg=.`
-  in ci.yml): Go ≥1.22 emits no-test-file packages (our `scripts/`
-  scratch tooling) into `-coverprofile` at 0%, dragging the merged total
-  from 88.3% to ~69.5% (red CI, 2026-09-08). Do not remove the flag
-  without excluding scripts from the profile some other way.
-- **`nix flake check` only sees git-tracked files**: untracked `.go` files
-  are invisible to the flake's source filter, producing misleading
-  "undefined: ..." build errors. Commit new files before judging flake health.
-- **Examples/tests live in-package** (`package crushdata`): depguard forbids
-  an external `_test` package importing the module. `example_test.go` is
-  in-package too.
-- **benchstat is NOT in nixpkgs**: use
-  `go run golang.org/x/perf/cmd/benchstat@latest`.
-- **Windows is a first-class CI leg — tests must not assume POSIX**:
-  fake CLIs re-exec the test binary via `TestMain` + env vars
-  (`fakeCLI` in `discover_test.go` — never a `/bin/sh` script, which would
-  force a Windows skip and hide real breakage, the v0.2.0 lesson); Windows
-  paths embedded in JSON need backslash escaping (`jsonString` — a raw
-  `C:\Users\...` breaks the decoder; pinned by `TestJSONString`); premises
-  that only hold on POSIX (chmod-000 unreadability) need an explicit
-  `runtime.GOOS` guard with the reason, not a silent skip.
-- **Workflow steps need `defaults.run.shell: bash`**: the windows-latest
-  default is PowerShell, which splits `-flag=file` arguments differently
-  and broke the coverage step once.
-- **Two lint binaries diverge: `nix run .#lint` is NOT CI's lint.** CI runs
-  `go tool golangci-lint run --timeout=5m ./...` (go.mod `tool` pin);
-  the nix lint app is a different build. Seen 2026-09-08: nix lint reported
-  0 issues while all three CI legs went red on 3 goconst findings
-  (`todos`/`messages` literals from the todos-probe work). Gate on the
-  go-tool command — it is byte-identical to CI. This also resolves the old
-  "goconst occurrence counting" mystery (2026-08-16 07:47 report f/10):
-  it was binary/version skew, not counting mechanics; note goconst's
-  per-string counts shift as you extract constants (fixing `messages`
-  pushed `sessions` over the threshold in the same run).
-- **Lint per file while writing tests** (`golangci-lint run <file>_test.go`),
-  not after a large batch — but NOT for multi-file test packages: per-file
-  linting splits cross-file helpers (typecheck "undefined: openFixture"
-  false positives), so lint the whole package when helpers are shared;
-  per-file is safe for non-test files. And never trust `cmd | tail`
-  without `pipefail`.
-- **golangci-lint's cache can serve ANOTHER tree's findings**: linting a
-  copy of the repo (same module path) right after linting the original
-  reported the original's absolute paths and findings as if they were the
-  copy's (seen 2026-08-16: a cache-hit G701 that a clean-cache rerun could
-  not reproduce). `golangci-lint cache clean` before judging lint results
-  across trees or claiming reproducibility.
-- **gosec suppressions live in `.golangci.yml` exclusions, never line
-  nolints**: gosec's G7xx taint findings fire non-deterministically across
-  runs and platforms (root cause: `maxCallerEdges` + unordered CHA edges,
-  tracked upstream as securego/gosec#1712; our data point:
-  securego/gosec/issues/1712#issuecomment-5305416042), and a sleeping
-  finding turns its `//nolint:gosec` "unused" (nolintlint → red leg).
-  Config-level file+rule-ID exclusions are platform-stable; keep the
-  rationale as a plain comment at the site.
-- **Never `git commit --amend` in this repo** — HEAD is frequently a daemon
-  commit that is ALREADY PUSHED (daemon + concurrent sessions share the
-  branch). Seen 2026-11-05: a `&&` chain died at the doc-links guard (the
-  `git add` never ran), the follow-up `git commit --amend` silently adopted
-  the daemon's pushed commit and rewrote remote history locally until a
-  `git reset --soft origin/master` + recommit healed it. Always create new
-  commits, and check `git log -1` (Daemon trailer? pushed?) before any
-  history-modifying command.
-- **Don't chain `git add`/`commit` behind a guard command in `&&`**: when
-  `scripts/check-doc-links.sh` fails first, the staging silently never
-  happens and later edits look committed when they are not. Run the guard as
-  its own step, then stage and commit as verified separate steps (the guard
-  reads the working tree, so running it before staging is fine).
+The full list is [`docs/dev/tooling-gotchas.md`](docs/dev/tooling-gotchas.md).
+The five that bite hardest:
 
-## Storage facts (reverse-engineered, upstream has no docs)
+- `go.sum` and the flake `vendorHash` are coupled; `scripts/check-vendor-hash.sh`
+  catches local drift. Gate lint on `go tool golangci-lint run` (CI's binary),
+  never `nix run .#lint`.
+- `nix flake check` only sees git-tracked files: commit new `.go` files before
+  judging flake health.
+- Windows is a first-class CI leg: fake CLIs re-exec the test binary, never a
+  `/bin/sh` script; escape Windows paths in JSON fixtures.
+- Never `git commit --amend` here (HEAD is often a pushed daemon commit), and
+  never chain `git add`/`commit` behind a guard in `&&`.
+- gosec suppressions live in `.golangci.yml` exclusions, never line nolints.
 
-**Verified against charmbracelet/crush v0.99.0 (commit e38655a, checked
-2026-11-04) by reading upstream source**: every fact below matches the
-upstream internal/db/migrations, internal/projects/projects.go,
-internal/config/load.go (GlobalConfigData), internal/session/session.go
-(Todo/TodoStatus/CreateAgentToolSessionID), and internal/message/message.go
-(marshalParts/unmarshalParts). Upstream pins its schema in-source via goose
-migrations + sqlc (sqlc.yaml under internal/db), which supersedes
-migration-comment archaeology — and since v0.93.1 the initial migration's
-comments correctly say seconds (our crush#3576 fix), matching the
-update_sessions_updated_at trigger's strftime('%s','now') and the CLI's
-time.Unix(CreatedAt, 0).
+## Storage facts
 
-- Registry: `<global>/projects.json` — `{projects: [{path, data_dir,
-  last_accessed}]}` (RFC3339Nano timestamps); global dir =
-  CRUSH_GLOBAL_DATA → XDG_DATA_HOME/crush → ~/.local/share/crush (Windows:
-  %LOCALAPPDATA%\crush with USERPROFILE fallback), same order upstream uses.
-- DB: `<data_dir>/crush.db`, tables sessions/messages/read_files **plus
-  `files`** (initial migration: id, session_id, path, content, version,
-  created_at, updated_at — file snapshots, intentionally not exposed here;
-  the fixture DDL now declares it, guarded against the generated snapshot),
-  **plus `mcp_disabled_servers`/`mcp_enabled_servers`** (v0.97.0,
-  single-column config tables; document-exempt, unread).
-  Sessions also carry `summary_message_id` + `channel` (v0.97.0); messages
-  carry `is_summary_message` + 4 `prism_*` columns (v0.93.1) — all READ here
-  as probe-gated fields (`Session.SummaryMessageID`, `Session.Channel`,
-  `Message.IsSummaryMessage`, `Message.PrismModelID/PrismModelName/
-  PrismHypercreditSavings/PrismDollarSavings`; absent → zero values;
-  summary share: ~0.1% of messages, ~3.6–4.1% of sessions on real data).
-- Parts envelope: `[{"type":..., "data":{...}}]` with 8 upstream
-  discriminators: reasoning, text, image_url, binary, tool_call,
-  tool_result, finish, shell_command. image_url/binary pass through as
-  `UnknownPart`.
-- Agent child session IDs look like `messageID$$toolCallID`.
-- CLI `crush projects --json` prints JSON on **stderr**.
-- Todos column: JSON array of `{content, status, active_form}` items;
-  statuses pending/in_progress/completed. Pinned by a census of 71,747
-  items across all 287 DBs in the local registry (2026-08-16) — zero
-  malformed, zero extra keys. When Crush changes the shape,
-  `TestDecodeTodosCensusShape` is the tripwire.
-- Parts census (2026-09-08): across 243 readable registry DBs (50k-row /
-  256MiB ceilings per DB) — 5,223,870 entries, zero unparseable, zero
-  discriminators outside the 8 above (image_url never observed in recent
-  windows; shell_command is rare at 5). Standing tripwire:
-  `TestPartDiscriminatorsCensusShape` (per-DB) and
-  `TestPartDiscriminatorsCensusRegistry` (whole registry, env
-  `CRUSH_DATA_REAL_REGISTRY`, per-DB 60s timeout). Slow-DB note: a running
-  mindwalk holds ~250 registry DBs open; census calls overlapping its scan
-  windows stall (14 skipped 2026-09-08) — transient contention, not DB
-  pathologies (the same DBs census in under a second when idle, and
-  busy_timeout(5000) bounds pure lock waits).
-- Real consumer adoption: `crush-daily` decodes per-session todos
-  (pending/in_progress/completed counts in `ProjectDailySummary.TodoStats`)
-  and iterates messages via `DB.IterMessages` to count part kinds
-  (`TextPart`/`ReasoningPart`/`ToolCallPart`/`ToolResultPart`/`FinishPart`/
-  `ShellCommandPart`/`UnknownPart`) into
-  `ProjectDailySummary.MessagePartStats`. Census-pinned shape is therefore
-  exercised against production data, not just synthetic.
-- Data-dir quirk seen once (2026-07-28, trashed 2026-09-08): 0-byte files
-  named `crush.db?_loc=auto` / `crush.db?_loc=auto&_time_format=sqlite` —
-  some Go tool passed a mattn-style DSN string as a literal file path
-  (SQLite only parses `?params` with a `file:` prefix, so the whole string
-  became the filename). Harmless to this library, which builds proper URIs
-  (`file:%s?%s`, db.go); trash on sight.
+Reverse-engineered against the pinned release; full evidence in
+[`docs/dev/storage-facts.md`](docs/dev/storage-facts.md). Essentials: registry
+is `<global>/projects.json` (`CRUSH_GLOBAL_DATA` → XDG → `~/.local/share/crush`),
+DB is `<data_dir>/crush.db` with `sessions`/`messages`/`read_files` plus
+unread `files`, MCP and skill-override tables; parts are a `{type,data}`
+envelope with 9 discriminators (v0.104.0); column timestamps are unix
+**seconds**; todos are `{content, status, active_form}`. An unknown part
+discriminator on real data means upstream added a type: extend `decodePart`
+and `knownPartKinds` (that tripwire is what surfaced `sub_agent_report`).
