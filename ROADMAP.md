@@ -10,6 +10,25 @@ data. The roadmap optimizes for: correctness under schema drift, zero
 friction for downstream consumers (crush-daily, mindwalk), and boring
 infrastructure that fails loudly before shipping.
 
+Standing pinned invariants (each guard-tested): dedupeProjects
+zero-timestamp sorts last, `Session(byID)` → `ErrSessionNotFound`,
+`ReadFiles` empty-path filtering, combined `Day + Limit` filter
+composition, `Models`/`Providers` DISTINCT ORDER BY, DiscoverProjects
+DataDir ordering, messages legacy-schema NULL substitution, and summary
+rows count inclusively (`is_summary_message` day-filter semantics pinned
+by `TestSummaryMessagesAreCounted`).
+
+Pinned test names (grep-able): TestDiscoverProjectsGlobalDataDirEnvIsADirectory
+(CRUSH_GLOBAL_DATA must be a directory),
+TestDiscoverProjectsToleratesUnknownRegistryKeys (unknown top-level keys
+tolerated), TestDiscoverProjectsCLIFailure (the CLI-failure error names the
+binary), TestPartDiscriminatorsCensusShape,
+TestMessagesSinceAgainstRealDatabase.
+
+Maintainer surfaces beyond code: CODEOWNERS, SECURITY.md (reporting
+policy), RELEASING.md, `docs/upstream-filings.md` — the non-library files
+release and filing work touches.
+
 ## Raw ideas (not yet actionable)
 
 - Two live candidates below (`IterSessions`, `ReadFileVersions`). The last
@@ -38,6 +57,36 @@ infrastructure that fails loudly before shipping.
   `TestAllAPIOnRealDatabase` sweep shape in CI against a checked-in
   fixture so the sweep logic is exercised without local data. Source:
   docs/status/archived/2026-09-08_05-08_upstream-task-execution-and-harvest.md (f)39.
+- **`SessionFilter.ByChannel`** — filter sessions by their `channel` value
+  once real data shows non-NULL channels are common enough to matter.
+  Source: docs/status/archived/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md (f)21.
+- **`Channel` as a typed domain (enum)** — only if the upstream write-site
+  read (TODO_LIST T-census of values) proves a small closed set; pairs with
+  that verification. Source: docs/status/archived/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md (f)14.
+- **Registry-level APIs** — list all discovered DBs + per-DB health; the
+  census tooling does this ad hoc today; a supported surface needs a
+  consumer. Source: docs/status/archived/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md (f)33.
+- **`Schema.Coverage()`-style helper** — a typed view of probed-vs-missing
+  capabilities for user-facing warnings (the example prints raw lists).
+  Source: docs/status/archived/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md (f)43.
+- **`MissingTables()`** — the non-breaking sibling of `MissingColumns` for
+  whole-table drift. Source: docs/status/archived/2026-09-08_17-45_todo-backlog-execution-and-self-review.md (f)37.
+- **Optional typed `DecodeSessionTodos`** — a convenience decoder over
+  `Session.Todos`; the RawMessage pass-through stays the default contract.
+  Source: docs/status/archived/2026-09-08_18-53_v040-release-session-status-and-self-review.md (f)23.
+- **`TodoStatus` as a typed enum** — the constants are string-typed today;
+  a typed enum would catch typos at compile time (needs the language
+  feature to stabilize). Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md (f)42.
+- **Pin the cross-session rowid-order evidence as a test** — the 52,569-
+  message inversion replication from agent-trace#22 ran ad hoc; a pinned
+  test would guard the rowid-ordering contract. Source:
+  docs/status/archived/2026-09-08_05-08_upstream-task-execution-and-harvest.md (f)40.
+- **Courtesy note to `observer`** — deepest third-party parts parser; not
+  in the campaign plan's contact list, so it never got a G3-style
+  touchpoint. Source: docs/status/archived/2026-09-08_15-33_filing-campaign-status-and-self-review.md (f)13.
+- **Pre-push hook** running doc-links + vendor-hash guards — considered;
+  weak fit for a daemon-commit repo (hooks do not fire on auto-commits).
+  Source: docs/status/archived/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md (f)27.
 
 ## Open questions (need a product-scope call)
 

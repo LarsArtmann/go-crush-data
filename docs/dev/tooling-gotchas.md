@@ -37,7 +37,9 @@ lint gate, the test fixtures, or git history.
   `go tool golangci-lint` fail to compile ("undefined: glob.Glob") — a red
   lint leg with no hint in our own code. Seen 2026-10-05 → 2026-10-15; the
   commit message described it as a harmless indirect bump because `go build`
-  never compiles the tool.
+  never compiles the tool. Lift the pin only when a golangci-lint release
+  ships a depguard that compiles against glob v1.0.0 — check the depguard
+  version inside the pinned golangci-lint build after each lint-tool bump.
 - **CI's coverage gate measures the library package only** (`-coverpkg=.`
   in ci.yml): Go ≥1.22 emits no-test-file packages (our `scripts/`
   scratch tooling) into `-coverprofile` at 0%, dragging the merged total
@@ -105,6 +107,25 @@ lint gate, the test fixtures, or git history.
   happens and later edits look committed when they are not. Run the guard as
   its own step, then stage and commit as verified separate steps (the guard
   reads the working tree, so running it before staging is fine).
+- **LSP diagnostics can outlive their fix**: a stale `nolintlint` warning on
+  `discover_test.go` persisted for a whole session after the underlying
+  issue was repaired (2026-09-08 17:05 report) — the editor kept showing a
+  problem the authoritative command no longer reported. Re-run
+  `go tool golangci-lint run` (or restart the LSP) before trusting a
+  diagnostic, and never annotate a report from a stale diagnostic.
+- **`gh --commit=<short-sha>` returns empty results**: gh's commit filters
+  want the full SHA; a short SHA silently yields zero runs (the 2026-08-16
+  `gh run watch` 404 from an empty short-SHA query). Pass the full
+  40-character SHA or filter client-side.
+- **Regenerate bench baselines only on an exclusive tree**: an interleaved
+  foreign change (daemon commit, concurrent session) between the
+  `-count=6` run and the `tee` poisons the trend's baseline. Let
+  `scripts/verify-all.sh` re-establish a known-green tree first (the
+  AGENTS.md concurrent-session rule), then regenerate.
+- **On resume, run `nix flake check` first**: it is cached-cheap on an
+  unchanged tree and surfaces daemon-committed drift in minute 5 instead of
+  minute 100 (2026-09-08 17:43 resume report, e/1) — before writing any
+  narrative from a possibly-stale tree.
 
 ## BuildFlow findings that are deliberate non-fixes (2026-12-01)
 
