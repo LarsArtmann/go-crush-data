@@ -57,9 +57,10 @@ _Resolved 2026-09-08: all five committed, pushed, and CI-green long ago
    race+shuffle. Gaps: uncommitted; **no benchmark** — the repo keeps a
    committed bench baseline (Sessions/Messages/AgentGraph) and I added
    a read path without one. Effort: S (BenchmarkIterMessages) + M if
-   regenerating baseline (`-count=6` per AGENTS.md).~~ shipped at
-   `6de2950`, `4a2d1ec`; the benchmark gap remains the one open thread
-   → TODO_LIST T24
+   regenerating baseline (`-count=6` per AGENTS.md).~~ done at
+   `6de2950`, `4a2d1ec` — shipped in v0.3.0; the benchmark gap closed
+   too: `BenchmarkIterMessages` rides the committed baseline
+   (`5dcd72a`, stress_bench_test.go:13, verified 2026-12-01)
 3. ~~**docs/recipes/registry-watching.md.** Written from the verified
    harness. Gaps: uncommitted; verified on Linux only (fsnotify/inotify
    paths; go-filewatcher self-documents cross-platform support but my
