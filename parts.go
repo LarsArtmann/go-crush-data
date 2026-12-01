@@ -9,9 +9,9 @@ import (
 
 // Part is one entry of a message's parts array. The set of implementations
 // is sealed: TextPart, ReasoningPart, ToolCallPart, ToolResultPart,
-// FinishPart, ShellCommandPart, and UnknownPart. Match on the concrete type
-// with a type switch; parts Crush adds in future releases decode as
-// UnknownPart instead of failing.
+// FinishPart, ShellCommandPart, SubAgentReportPart, and UnknownPart. Match
+// on the concrete type with a type switch; parts Crush adds in future
+// releases decode as UnknownPart instead of failing.
 //
 // The on-disk shape is a discriminated union — `{"type": ..., "data": ...}`
 // — mirroring charmbracelet/crush's internal message content parts.
@@ -19,9 +19,14 @@ type Part interface {
 	isPart()
 }
 
-// TextPart carries human-readable message text.
+// TextPart carries human-readable message text. Context is text Crush sent
+// to the model ahead of the prompt (host context, user notes; v0.100.0+),
+// and Hidden marks a generated continuation that stays in the model history
+// without being shown as something the user typed.
 type TextPart struct {
-	Text string `json:"text"`
+	Text    string `json:"text"`
+	Context string `json:"context"`
+	Hidden  bool   `json:"hidden"`
 }
 
 // ReasoningPart carries the model's chain-of-thought text plus its own
@@ -34,25 +39,40 @@ type ReasoningPart struct {
 
 // ToolCallPart records the model requesting a tool. Input is the raw JSON
 // argument object exactly as Crush stored it — decode it against the
-// expected shape for the tool named by Name.
+// expected shape for the tool named by Name. StartedAtMs is when the call
+// first appeared, in unix milliseconds (v0.102.0+; 0 on older rows).
 type ToolCallPart struct {
 	ID               string `json:"id"`
 	Name             string `json:"name"`
 	Input            string `json:"input"`
 	ProviderExecuted bool   `json:"provider_executed"`
 	Finished         bool   `json:"finished"`
+	StartedAtMs      int64  `json:"started_at_ms"`
 }
 
 // ToolResultPart records the outcome of a [ToolCallPart] with the same
-// ToolCallID. IsError marks failed executions.
+// ToolCallID. IsError marks failed executions. FinishedAtMs is when the
+// reply was recorded, in unix milliseconds (v0.102.0+; 0 on older rows).
 type ToolResultPart struct {
-	ToolCallID string `json:"tool_call_id"`
-	Name       string `json:"name"`
-	Content    string `json:"content"`
-	Data       string `json:"data"`
-	MIMEType   string `json:"mime_type"`
-	Metadata   string `json:"metadata"`
-	IsError    bool   `json:"is_error"`
+	ToolCallID   string `json:"tool_call_id"`
+	Name         string `json:"name"`
+	Content      string `json:"content"`
+	Data         string `json:"data"`
+	MIMEType     string `json:"mime_type"`
+	Metadata     string `json:"metadata"`
+	IsError      bool   `json:"is_error"`
+	FinishedAtMs int64  `json:"finished_at_ms"`
+}
+
+// SubAgentReportPart stores the result a detached subagent reported back
+// (v0.100.0+). Crush writes it on a user-role message so the model sees the
+// report as context; it is not something the user typed. Failed marks a
+// subagent that did not succeed, and Model is the provider/model that ran it.
+type SubAgentReportPart struct {
+	Label  string `json:"label"`
+	Output string `json:"output"`
+	Failed bool   `json:"failed"`
+	Model  string `json:"model"`
 }
 
 // FinishPart marks the end of a message. Reason "stop" on a user message
@@ -80,25 +100,27 @@ type UnknownPart struct {
 	Data jsontext.Value
 }
 
-func (TextPart) isPart()         {}
-func (ReasoningPart) isPart()    {}
-func (ToolCallPart) isPart()     {}
-func (ToolResultPart) isPart()   {}
-func (FinishPart) isPart()       {}
-func (ShellCommandPart) isPart() {}
-func (UnknownPart) isPart()      {}
+func (TextPart) isPart()           {}
+func (ReasoningPart) isPart()      {}
+func (ToolCallPart) isPart()       {}
+func (ToolResultPart) isPart()     {}
+func (FinishPart) isPart()         {}
+func (ShellCommandPart) isPart()   {}
+func (SubAgentReportPart) isPart() {}
+func (UnknownPart) isPart()        {}
 
 // The part discriminators Crush writes today
 // (charmbracelet/crush internal/message/content.go).
 const (
-	partText         = "text"
-	partReasoning    = "reasoning"
-	partToolCall     = "tool_call"
-	partToolResult   = "tool_result"
-	partFinish       = "finish"
-	partShellCommand = "shell_command"
-	partImageURL     = "image_url"
-	partBinary       = "binary"
+	partText           = "text"
+	partReasoning      = "reasoning"
+	partToolCall       = "tool_call"
+	partToolResult     = "tool_result"
+	partFinish         = "finish"
+	partShellCommand   = "shell_command"
+	partSubAgentReport = "sub_agent_report"
+	partImageURL       = "image_url"
+	partBinary         = "binary"
 )
 
 // jsonNull is the JSON keyword Crush writes for a part payload that carries
@@ -183,6 +205,8 @@ func decodePart(entry rawPart) (Part, error) {
 		part, err = decodePartData[FinishPart](entry)
 	case partShellCommand:
 		part, err = decodePartData[ShellCommandPart](entry)
+	case partSubAgentReport:
+		part, err = decodePartData[SubAgentReportPart](entry)
 	case partImageURL, partBinary:
 		// Attachments pass through as UnknownPart: the payloads are base64
 		// previews that generic readers have no use for, but keeping the
