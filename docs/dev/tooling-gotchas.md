@@ -105,3 +105,34 @@ lint gate, the test fixtures, or git history.
   happens and later edits look committed when they are not. Run the guard as
   its own step, then stage and commit as verified separate steps (the guard
   reads the working tree, so running it before staging is fine).
+
+## BuildFlow findings that are deliberate non-fixes (2026-12-01)
+
+Every entry below was judged against the current `buildflow` binary and left
+as is on purpose; re-verify before "fixing" one.
+
+- **`go-auto-upgrade` suggests `samber/lo`** (`lo.Map`, `lo.SliceToMap`,
+  `lo.GroupBy`, …): the module's recorded contract is zero weight beyond
+  `modernc.org/sqlite` (ROADMAP "No fsnotify"), so the stdlib loops stay.
+- **`erraudit` "returns bare error interface"**: advisory only — the tool
+  itself recommends keeping the idiomatic `error` return; callers classify
+  with `errors.Is` against the wrapped sentinels in `errors.go`.
+- **`flake-meta-checker` wants `mainProgram` and `maintainers`**: the
+  package is a Go library with no binary, and there is no nixpkgs maintainer
+  handle for the owner.
+- **`golangci-lint-auto-configure` recommends `gohumanize`**: the linter is
+  not part of the pinned golangci-lint build; adopting it needs a custom
+  plugin build, which the go.mod `tool` pin (byte-identical to CI) forbids.
+- **`go-structure-linter` wants `examples/` and `internal/`**: the library is
+  one public package by design; examples live in-package as
+  `example_test.go` because depguard forbids an external `_test` package.
+- **`branching-flow`** wants bit flags for `Schema`'s bool fields (public
+  API, a flag word would be worse), flags `rawPart`/`UnknownPart` as
+  duplicates (one is the decode input envelope, the other the pass-through
+  output), and flags `panic` in `scripts/censusprobe` (scratch tooling).
+- **`vulnix`** reports advisories against the nixpkgs build closure
+  (binutils, curl, …), not against this module; `govulncheck` in CI is the
+  dependency gate that applies.
+- **`art-dupl`** clones in `*_test.go`: table-driven fixtures and
+  per-capability drop tests repeat on purpose (see "Accepted art-dupl
+  clones" in AGENTS.md for the two accepted library clones).
