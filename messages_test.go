@@ -765,6 +765,86 @@ func TestMessagePrismFields(t *testing.T) {
 	}
 }
 
+// TestMessageModelName pins the v0.101.0 display-name column across both
+// read shapes: the stored value, NULL as "", and the legacy-schema
+// substitution.
+func TestMessageModelName(t *testing.T) {
+	t.Parallel()
+
+	dataDir := t.TempDir()
+
+	createDBAt(t, filepath.Join(dataDir, DBName), schemaCurrent, func(db *sql.DB) {
+		insertSession(t, db, "s", "", "Session", 2, fixtureBase, fixtureBase+10)
+		insertMessage(t, db, "m-plain", "s", "user", "[]", "", "", fixtureBase+1)
+		insertMessage(t, db, "m-named", "s", "assistant", "[]", fixtureModel, "", fixtureBase+2)
+
+		if _, err := db.ExecContext(
+			context.Background(),
+			"UPDATE messages SET model_name = 'MiniMax M3' WHERE id = 'm-named'",
+		); err != nil {
+			t.Fatal(err)
+		}
+	})
+
+	db, err := Open(dataDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	defer func() { _ = db.Close() }()
+
+	if !db.Schema().MessagesModelName {
+		t.Fatal("Schema.MessagesModelName = false, want true on the current schema")
+	}
+
+	byID := map[string]Message{}
+
+	messages, err := db.Messages(context.Background(), "s")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, message := range messages {
+		byID[message.ID] = message
+	}
+
+	if byID["m-plain"].ModelName != "" {
+		t.Fatalf("m-plain ModelName = %q, want empty (NULL column)", byID["m-plain"].ModelName)
+	}
+
+	if byID["m-named"].ModelName != "MiniMax M3" {
+		t.Fatalf("m-named ModelName = %q, want the seeded value", byID["m-named"].ModelName)
+	}
+
+	for message, err := range db.IterMessages(context.Background(), "s") {
+		if err != nil {
+			t.Fatalf("IterMessages: %v", err)
+		}
+
+		want := ""
+		if message.ID == "m-named" {
+			want = "MiniMax M3"
+		}
+
+		if message.ModelName != want {
+			t.Fatalf("%s ModelName = %q, want %q (iter path)", message.ID, message.ModelName, want)
+		}
+	}
+
+	legacy := openFixture(t, schemaLegacy)
+
+	legacyMessages, err := legacy.Messages(context.Background(), "fixture-root")
+	if err != nil {
+		t.Fatalf("Messages (legacy): %v", err)
+	}
+
+	for _, message := range legacyMessages {
+		if message.ModelName != "" {
+			t.Fatalf("%s ModelName non-empty on a schema without the column", message.ID)
+		}
+	}
+}
+
 // TestMessagesSinceMatchesFullRead pins the zero cursor as a full read: the
 // same rows in the same order with the same decoded fields as [DB.Messages],
 // so a consumer starting from scratch and one paging through agree row for

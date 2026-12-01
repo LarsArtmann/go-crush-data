@@ -209,6 +209,7 @@ func scanMessage(rows *sql.Rows, sessionID string) (Message, error) {
 		parts                   string
 		model                   sql.NullString
 		provider                sql.NullString
+		modelName               sql.NullString
 		prismModelID            sql.NullString
 		prismModelName          sql.NullString
 		prismHypercreditSavings sql.NullFloat64
@@ -234,6 +235,7 @@ func scanMessage(rows *sql.Rows, sessionID string) (Message, error) {
 		&prismModelName,
 		&prismHypercreditSavings,
 		&prismDollarSavings,
+		&modelName,
 	)
 	if err != nil {
 		return Message{}, fmt.Errorf("scan message row: %w", err)
@@ -243,6 +245,7 @@ func scanMessage(rows *sql.Rows, sessionID string) (Message, error) {
 	message.SessionID = sessionID
 	message.Model = model.String
 	message.Provider = provider.String
+	message.ModelName = modelName.String
 	message.CreatedAt = unixTime(createdAtUnix)
 	message.UpdatedAt = unixTime(updatedAtUnix)
 	message.FinishedAt = unixTime(finishedAt.Int64)
@@ -323,8 +326,13 @@ func (db *DB) messageColumns() string {
 		prismDollarExpr = "prism_dollar_savings"
 	}
 
+	modelNameExpr := "NULL AS model_name"
+	if db.schema.MessagesModelName {
+		modelNameExpr = modelNameColumn
+	}
+
 	return fmt.Sprintf(
-		"rowid, id, role, parts, %s, %s, created_at, updated_at, %s, %s, %s, %s, %s, %s",
+		"rowid, id, role, parts, %s, %s, created_at, updated_at, %s, %s, %s, %s, %s, %s, %s",
 		modelExpr,
 		providerExpr,
 		finishedExpr,
@@ -333,6 +341,7 @@ func (db *DB) messageColumns() string {
 		prismModelNameExpr,
 		prismHyperExpr,
 		prismDollarExpr,
+		modelNameExpr,
 	)
 }
 

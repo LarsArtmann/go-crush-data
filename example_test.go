@@ -157,6 +157,7 @@ func ExampleDB_Sessions() {
 	// note: sessions.channel absent, some fields will be zero
 	// note: messages.model absent, some fields will be zero
 	// note: messages.provider absent, some fields will be zero
+	// note: messages.model_name absent, some fields will be zero
 	// note: messages.finished_at absent, some fields will be zero
 	// note: messages.is_summary_message absent, some fields will be zero
 	// note: messages.prism_model_id absent, some fields will be zero

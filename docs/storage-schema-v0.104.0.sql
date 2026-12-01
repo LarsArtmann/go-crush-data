@@ -1,3 +1,13 @@
+-- table: disabled_skills
+CREATE TABLE disabled_skills (
+    name TEXT PRIMARY KEY
+);
+
+-- table: enabled_skills
+CREATE TABLE enabled_skills (
+    name TEXT PRIMARY KEY
+);
+
 -- table: files
 CREATE TABLE files (
     id TEXT PRIMARY KEY,
@@ -30,7 +40,7 @@ CREATE TABLE messages (
     model TEXT,
     created_at INTEGER NOT NULL,  -- Unix timestamp in seconds
     updated_at INTEGER NOT NULL,  -- Unix timestamp in seconds
-    finished_at INTEGER, provider TEXT, is_summary_message INTEGER DEFAULT 0 NOT NULL, prism_model_id TEXT, prism_model_name TEXT, prism_hypercredit_savings REAL, prism_dollar_savings REAL,  -- Unix timestamp in seconds
+    finished_at INTEGER, provider TEXT, is_summary_message INTEGER DEFAULT 0 NOT NULL, prism_model_id TEXT, prism_model_name TEXT, prism_hypercredit_savings REAL, prism_dollar_savings REAL, model_name TEXT,  -- Unix timestamp in seconds
     FOREIGN KEY (session_id) REFERENCES sessions (id) ON DELETE CASCADE
 );
 

@@ -71,6 +71,7 @@ func TestOpenLegacySchema(t *testing.T) {
 	if schema.SessionsCost || schema.SessionsParentSessionID || schema.SessionsChannel ||
 		schema.MessagesPrismModelID || schema.MessagesPrismModelName ||
 		schema.MessagesPrismHypercreditSavings || schema.MessagesPrismDollarSavings ||
+		schema.MessagesModelName ||
 		schema.MessagesModel || schema.MessagesProvider || schema.MessagesFinishedAt || schema.ReadFilesTable {
 		t.Fatalf("Schema = %+v, want all capabilities off on the legacy schema", schema)
 	}
@@ -82,6 +83,7 @@ func TestOpenLegacySchema(t *testing.T) {
 		"sessions.channel",
 		"messages.model",
 		"messages.provider",
+		"messages.model_name",
 		"messages.finished_at",
 		"messages.is_summary_message",
 		"messages.prism_model_id",
@@ -120,6 +122,7 @@ func TestSchemaMissingCapabilities(t *testing.T) {
 		SessionsChannel:                 true,
 		MessagesModel:                   true,
 		MessagesProvider:                true,
+		MessagesModelName:               true,
 		MessagesFinishedAt:              true,
 		MessagesIsSummaryMessage:        true,
 		MessagesPrismModelID:            true,
@@ -149,6 +152,7 @@ func TestSchemaMissingCapabilities(t *testing.T) {
 		"sessions.channel",
 		"messages.model",
 		"messages.provider",
+		"messages.model_name",
 		"messages.finished_at",
 		"messages.is_summary_message",
 		"messages.prism_model_id",

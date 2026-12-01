@@ -160,7 +160,7 @@ func TestPreTodosSchemaDegradesGracefully(t *testing.T) {
 // adding a probe fails exactly here).
 //
 // The list is derived from the pinned upstream migration set
-// (charmbracelet/crush v0.99.0, commit e38655a); refresh it — and check for
+// (charmbracelet/crush v0.104.0, commit cb76d94d); refresh it — and check for
 // upstream drift — with scripts/check-upstream-drift.sh. Columns of the
 // initial migration (20250424200609) are deliberately absent: they are the
 // stable identifiers every read requires, and dropping one SHOULD break
@@ -248,6 +248,22 @@ func TestUpstreamMigrationColumnsAreProbedOrExempt(t *testing.T) {
 		{
 			table:  "mcp_enabled_servers",
 			file:   "20260928000001_add_mcp_enabled_servers.sql",
+			probed: false,
+		},
+		{
+			table:  "messages",
+			column: "model_name",
+			file:   "20261106000000_add_model_name_to_messages.sql",
+			probed: true,
+		},
+		{
+			table:  "disabled_skills",
+			file:   "20261109000000_add_skill_overrides.sql",
+			probed: false,
+		},
+		{
+			table:  "enabled_skills",
+			file:   "20261109000000_add_skill_overrides.sql",
 			probed: false,
 		},
 	}

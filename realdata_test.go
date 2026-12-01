@@ -48,18 +48,19 @@ type partCensus struct {
 	truncated   bool
 }
 
-// knownPartKinds is the complete discriminator set Crush v0.92.0 writes
+// knownPartKinds is the complete discriminator set Crush v0.104.0 writes
 // (the decode table in parts.go plus the two attachment pass-throughs).
 // Anything else in a real database means upstream added a part type.
 var knownPartKinds = map[string]bool{
-	partText:         true,
-	partReasoning:    true,
-	partToolCall:     true,
-	partToolResult:   true,
-	partFinish:       true,
-	partShellCommand: true,
-	partImageURL:     true,
-	partBinary:       true,
+	partText:           true,
+	partReasoning:      true,
+	partToolCall:       true,
+	partToolResult:     true,
+	partFinish:         true,
+	partShellCommand:   true,
+	partSubAgentReport: true,
+	partImageURL:       true,
+	partBinary:         true,
 }
 
 // unknownKinds returns the discriminators this library does not know,

@@ -94,6 +94,12 @@ type Message struct {
 	Model     string
 	Provider  string
 
+	// ModelName is the resolved display name of the model at the time the
+	// message was created (the messages.model_name column Crush added in
+	// v0.101.0), so a friendly name survives a model rename or removal.
+	// Databases that predate the column read "".
+	ModelName string
+
 	// RowID is the row's position in the session's insertion order
 	// (messages.rowid): unique within a database, monotonic as Crush
 	// appends rows, and the cursor [DB.MessagesSince] resumes from. It is

@@ -26,7 +26,7 @@ const (
 
 const currentSchemaDDL = `
 	-- mirrors the schema of the pinned upstream release; guarded against the
-	-- generated snapshot docs/storage-schema-v0.99.0.sql by
+	-- generated snapshot docs/storage-schema-v0.104.0.sql by
 	-- TestFixtureSchemaMatchesUpstreamSnapshot (column sets must match;
 	-- indexes/triggers/CHECK constraints are intentionally omitted — fixtures
 	-- control their own timestamps, so upstream's update triggers must not fire)
@@ -58,7 +58,8 @@ const currentSchemaDDL = `
 		prism_model_id TEXT,
 		prism_model_name TEXT,
 		prism_hypercredit_savings REAL,
-		prism_dollar_savings REAL
+		prism_dollar_savings REAL,
+		model_name TEXT
 	);
 	CREATE TABLE read_files (
 		session_id TEXT NOT NULL,
@@ -78,6 +79,12 @@ const currentSchemaDDL = `
 		name TEXT PRIMARY KEY
 	);
 	CREATE TABLE mcp_enabled_servers (
+		name TEXT PRIMARY KEY
+	);
+	CREATE TABLE disabled_skills (
+		name TEXT PRIMARY KEY
+	);
+	CREATE TABLE enabled_skills (
 		name TEXT PRIMARY KEY
 	);
 `

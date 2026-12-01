@@ -43,6 +43,10 @@ type Schema struct {
 	// message and stats provider fields are empty.
 	MessagesProvider bool
 
+	// MessagesModelName reports whether messages.model_name exists (added
+	// upstream in v0.101.0). Absent: Message.ModelName is always "".
+	MessagesModelName bool
+
 	// MessagesFinishedAt reports whether messages.finished_at exists. Absent:
 	// Message.FinishedAt is the zero time.
 	MessagesFinishedAt bool
@@ -84,6 +88,7 @@ func (s Schema) MissingColumns() []string {
 		{"sessions.channel", s.SessionsChannel},
 		{"messages.model", s.MessagesModel},
 		{"messages.provider", s.MessagesProvider},
+		{"messages.model_name", s.MessagesModelName},
 		{"messages.finished_at", s.MessagesFinishedAt},
 		{"messages.is_summary_message", s.MessagesIsSummaryMessage},
 		{"messages.prism_model_id", s.MessagesPrismModelID},
@@ -138,6 +143,11 @@ const todosColumn = "todos"
 // the sessions and agent-subtree queries.
 const summaryMessageIDColumn = "summary_message_id"
 
+// modelNameColumn names the messages model_name column shared by the schema
+// probe and the capability-substituted model_name expression of the message
+// queries.
+const modelNameColumn = "model_name"
+
 // channelColumn names the sessions channel column shared by the schema probe
 // and the capability-substituted channel expressions of the sessions and
 // agent-subtree queries.
@@ -178,6 +188,11 @@ var columnProbes = []columnProbe{
 	{sessionsTable, channelColumn, func(s *Schema, present bool) { s.SessionsChannel = present }},
 	{messagesTable, "model", func(s *Schema, present bool) { s.MessagesModel = present }},
 	{messagesTable, "provider", func(s *Schema, present bool) { s.MessagesProvider = present }},
+	{
+		messagesTable,
+		modelNameColumn,
+		func(s *Schema, present bool) { s.MessagesModelName = present },
+	},
 	{
 		messagesTable,
 		"finished_at",
