@@ -21,7 +21,10 @@ func TestZZProbe(t *testing.T) {
 	kinds := map[string]int{}
 	modelNames := 0
 	ctx := context.Background()
-	for _, project := range projects {
+	count, seen := 0, 0
+	for _, project := range projects[:min(40, len(projects))] {
+		count++
+		_ = count
 		db, err := Open(project.DataDir)
 		if err != nil {
 			continue
@@ -33,6 +36,10 @@ func TestZZProbe(t *testing.T) {
 		for _, session := range list {
 			for message, err := range db.IterMessages(ctx, session.ID) {
 				if err != nil {
+					break
+				}
+				seen++
+				if seen > 400000 {
 					break
 				}
 				if message.ModelName != "" {
