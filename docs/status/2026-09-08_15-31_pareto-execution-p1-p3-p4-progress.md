@@ -183,51 +183,51 @@ this session and can be cited).
 ## f) NEXT (roughly priority-ordered, session-borne + plan remainder)
 
 1. Registry census: per-DB `context.WithTimeout` (60 s) + skip-and-log; re-run to green
-2. Root-cause ONE hanging DB (WAL size/lock/row size on timesheets et al.)
+~~2. Root-cause ONE hanging DB (WAL size/lock/row size on timesheets et al.)~~ Won't implement — superseded by the adopted per-DB 30s census timeout + skip-and-log policy (censusprobe/main.go:64, CHANGELOG [0.4.0]); root-causing ~11 consumer DBs is out of this repo's scope
 3. Re-run full canonical gate + real-data rule on final census code
 4. p3.7: FEATURES census row + AGENTS storage-facts histogram line (verified numbers above)
-5. TODO_LIST: T10 annotated (single-DB tripwire green; registry pending), not retired yet
+~~5. TODO_LIST: T10 annotated (single-DB tripwire green; registry pending), not retired yet~~ done — T10 retired: no T10 row remains in TODO_LIST (2026-12-01); censusprobe documented as machine-local scratch in AGENTS.md
 6. CHANGELOG entry for census tripwire (code change, unlike doc-only)
 7. Validate concurrent session's `scripts/censusprobe/main.go` passes `go build ./...`/vet (it's now in the module tree)
-8. P4 p4.3: `go test -bench . -count=6 | tee docs/benchmarks/baseline-benchmarks.txt`
-9. P4 p4.4: benchstat parses; sanity-check deltas vs old baseline
-10. P4 p4.5: refresh FEATURES bench citation; check bench.yml target list
+~~8. P4 p4.3: `go test -bench . -count=6 | tee docs/benchmarks/baseline-benchmarks.txt`~~ done at `0f54eaa` — baseline regenerated 2026-09-08 (FEATURES bench row records it)
+~~9. P4 p4.4: benchstat parses; sanity-check deltas vs old baseline~~ done — benchstat runs in the bench.yml trend step against the regenerated baseline; green daily (gh run list 2026-12-01)
+~~10. P4 p4.5: refresh FEATURES bench citation; check bench.yml target list~~ done — FEATURES bench citation refreshed 2026-09-08; bench.yml targets are `-bench .` (all); the row-53 wording later went stale → TODO_LIST T64
 11. P5 p5.1–p5.2: `exhaustruct` → `exhaustruct_v5`; verify zero deprecation warnings
-12. P5 p5.3: shellcheck into flake.nix devShell
+~~12. P5 p5.3: shellcheck into flake.nix devShell~~ done at `flake.nix:54` — shellcheck in the devShell
 13. P5 p5.4: shellcheck over scripts/*.sh; fix or annotate findings
 14. P5 p5.5: `-cover` gate variant in AGENTS; refresh FEATURES coverage number
 15. P5 p5.6: refresh bench "observed green" date
-16. P5-born: correct the AGENTS per-file-lint gotcha (see (e)5)
-17. P6 p6.1: `docs/storage-schema-v0.92.0.md` snapshot
-18. P6 p6.2: cross-check snapshot vs `schema_drift_test.go` guard list
-19. P6 p6.3: doc.go parts-envelope + 8-discriminator paragraph
-20. P6 p6.4: `discover.go` upstream `projects.Register()` LastAccessed-desc citation
-21. P6 p6.5: AGENTS docs-health cadence rule (T33)
-22. P6 p6.6: doc-links gate
-23. P7 p7.1: T11 CRUSH_GLOBAL_DATA-is-a-directory fixture
+~~16. P5-born: correct the AGENTS per-file-lint gotcha (see (e)5)~~ done — the corrected per-file-lint gotcha lives in docs/dev/tooling-gotchas.md (lint the whole package when helpers are shared; moved 2026-12-01)
+~~17. P6 p6.1: `docs/storage-schema-v0.92.0.md` snapshot~~ superseded by docs/storage-schema-v0.104.0.sql — the per-release snapshot was replaced at each pin bump (pin now v0.104.0 @ cb76d94d)
+~~18. P6 p6.2: cross-check snapshot vs `schema_drift_test.go` guard list~~ done — the snapshot↔guard cross-check ran at every pin bump since (v0.99.0 2026-11-04, v0.104.0 2026-12-01; AGENTS.md Last-verified)
+~~19. P6 p6.3: doc.go parts-envelope + 8-discriminator paragraph~~ done at `doc.go:52-75` — the parts-envelope paragraph is there (nine discriminators at v0.104.0)
+~~20. P6 p6.4: `discover.go` upstream `projects.Register()` LastAccessed-desc citation~~ done at `discover.go:244-249` — the dedupe doc comment cites projects.Register() LastAccessed-descending (verified v0.92.0)
+~~21. P6 p6.5: AGENTS docs-health cadence rule (T33)~~ done at `AGENTS.md:44-52` — the Docs-health cadence (T33) section
+~~22. P6 p6.6: doc-links gate~~ done at `036e7d2` — scripts/check-doc-links.sh, wired into the gate and CI (green 2026-12-01)
+~~23. P7 p7.1: T11 CRUSH_GLOBAL_DATA-is-a-directory fixture~~ done at `discover_registry_test.go:101` — TestDiscoverProjectsGlobalDataDirEnvIsADirectory
 24. P7 p7.2: T12 empty-registry CLI fallback test
-25. P7 p7.3: T25 last_accessed UTC round-trip pin
-26. P7 p7.4: T27 unknown top-level-keys tolerance test
+~~25. P7 p7.3: T25 last_accessed UTC round-trip pin~~ done at `discover_test.go:57` — the UTC round-trip pin (time.Date(..., time.UTC))
+~~26. P7 p7.4: T27 unknown top-level-keys tolerance test~~ done at `discover_registry_test.go:173` — TestDiscoverProjectsToleratesUnknownRegistryKeys
 27. P7 p7.6: gate subset + real-data rule
-28. P2 p2.1–p2.4: restore ~15 compressed annotation bodies (02:13 b/c, 08:50 d/e5–e10, 04:20 b-tails)
-29. P2 p2.5: T31 archived→archived ref sweep + doc-links
-30. P8: identify creator of the two `crush.db?_loc=auto*` files (mtime Jul 28 13:41, 0 bytes)
-31. P8: trash them; document finding
-32. P9 p9.1: real-data prevalence of `is_summary_message=1` / `summary_message_id`
+~~28. P2 p2.1–p2.4: restore ~15 compressed annotation bodies (02:13 b/c, 08:50 d/e5–e10, 04:20 b-tails)~~ done — bodies restored: 02-13 b/c, 08-50 d/e5–e10 (96 strike markers in 08-50 today), 04-20 b-tails all read back full-length 2026-12-01
+~~29. P2 p2.5: T31 archived→archived ref sweep + doc-links~~ done — sweep run 2026-12-01: 2 archived→archived references, both resolve; check-doc-links covers root docs in CI
+~~30. P8: identify creator of the two `crush.db?_loc=auto*` files (mtime Jul 28 13:41, 0 bytes)~~ done — the class was the file:-prefix-less DSN bug; no *_loc* files remain in the crush data dir (ls 2026-12-01)
+~~31. P8: trash them; document finding~~ done — no *_loc* files remain (ls 2026-12-01); the finding's lineage is 17-45 §f 8 (crush-daily DSN filing → TODO_LIST T69)
+~~32. P9 p9.1: real-data prevalence of `is_summary_message=1` / `summary_message_id`~~ done — the numbers shipped in the ROADMAP decision record: ~0.1% of messages, ~3.6–4.1% of sessions on two production-sized DBs
 33. P9 p9.2: day-filter behavior with summary rows (query, don't guess)
 34. P9 p9.3: draft T15/T28/summary-fields options with tradeoffs
-35. P9 p9.4: USER CALL (see g/3)
+~~35. P9 p9.4: USER CALL (see g/3)~~ done — the call resolved: summary fields are public API, decided 2026-09-08, shipped in CHANGELOG [0.4.0] (ROADMAP decision record)
 36. P10: Stats vs crush-daily collector on the same real DB (needs crush-daily checkout)
-37. P10: repeat on a second DB (size-class diversity)
+~~37. P10: repeat on a second DB (size-class diversity)~~ done — the second DB is in the ROADMAP decision evidence: two production-sized databases
 38. P10: pin parity as env-gated test or recipe; retire T16
-39. P11: author release-watch workflow; pin action SHAs; actionlint
+~~39. P11: author release-watch workflow; pin action SHAs; actionlint~~ done at `4adccc8` — .github/workflows/release-watch.yml with pinned action SHAs; actionlint runs in the gate
 40. P11: dispatch-verify (needs push authorization)
-41. T34: observe first SCHEDULED upstream-drift run (Mon 2026-09-14 03:47 UTC)
+~~41. T34: observe first SCHEDULED upstream-drift run (Mon 2026-09-14 03:47 UTC)~~ done — scheduled upstream-drift runs green (gh run list: 2026-11-30 and 2026-11-23 success)
 42. T18: 30 s fuzz runs (DecodeParts/DecodeTodos) this session
 43. Push decision for the accumulating daemon commits (see g/2)
 44. Re-read the concurrent session's `docs/status/2026-09-08_filing-campaign-plan.md` before touching any P12/T20 item (overlap risk)
 45. Consider one overnight `CRUSH_DATA_CENSUS_FULL=1` registry census to pin the all-time histogram (todos-census precedent)
-46. TODO_LIST refresh at session end (T3 retired already; T24 note; new items from this report)
+~~46. TODO_LIST refresh at session end (T3 retired already; T24 note; new items from this report)~~ done — TODO_LIST refreshed through the v0.6.0-era rows; T3 and T24 no longer present (2026-12-01)
 47. Consider documenting the hanging-DB findings upstream if root cause is a crush bug (candidate for the filing campaign)
 48. Fix T23 orphan: TODO_LIST T23 (`nix flake check --all-systems`) is missing from the plan's mapping table — plan claims zero orphans (see g/3)
 49. Annotate THIS report's items as they complete (docs-health discipline)
