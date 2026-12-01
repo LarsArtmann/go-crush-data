@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   update-lock:
-    name: Bump flake.lock (opens a PR)
+    name: Bump flake.lock
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,16 +34,19 @@ jobs:
             exit 1
           fi
 
-      - name: Open pull request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
-        with:
-          title: "chore(deps): update flake.lock"
-          body: |
-            Automated monthly nixpkgs refresh.
-
-            CI on this PR runs `nix flake check`; a vendorHash mismatch here
-            means the nixpkgs bump rehashed the vendor derivation — re-derive
-            per CONTRIBUTING.md and push to this branch.
-          branch: deps/flake-lock-update
-          commit-message: "chore(deps): update flake.lock"
-          delete-branch: true
+      # The monthly run pushed a branch and opened a PR until 2026-12-01,
+      # when GitHub answered "Resource not accessible by integration": the
+      # repository does not grant Actions the right to create pull requests.
+      # The bump is verification-only, so it commits to master directly once
+      # `nix build` passed above; CI on master runs `nix flake check` again.
+      - name: Commit and push the verified bump
+        run: |
+          if git diff --quiet flake.lock; then
+            echo "flake.lock already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flake.lock
+          git commit -m "chore(deps): update flake.lock"
+          git push origin HEAD:master

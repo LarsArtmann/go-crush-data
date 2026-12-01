@@ -11,12 +11,8 @@ permissions:
 
 jobs:
   test:
-    name: Vet + Build + Test (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    name: Vet + Build + Test (ubuntu-latest)
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
@@ -26,15 +22,12 @@ jobs:
           fetch-depth: 2
 
       - name: Vendor-hash drift guard (go.sum ↔ flake.nix)
-        if: matrix.os == 'ubuntu-latest'
         run: scripts/check-vendor-hash.sh HEAD~1
 
       - name: Doc links guard (markdown links + file:line citations)
-        if: matrix.os == 'ubuntu-latest'
         run: scripts/check-doc-links.sh
 
       - name: Root package-main guard (library build-breaker)
-        if: matrix.os == 'ubuntu-latest'
         run: scripts/check-root-package-main.sh
 
       - name: Set up Go
@@ -63,7 +56,6 @@ jobs:
         run: go test -race -shuffle=on -count=2 -coverprofile=coverage.out -covermode=atomic -coverpkg=. ./...
 
       - name: Coverage gate (≥85%)
-        shell: bash
         run: |
           go tool cover -func=coverage.out -o=coverage.func
           total=$(go tool cover -func=coverage.out | grep '^total' | awk '{print substr($3, 1, length($3)-1)}')
@@ -71,11 +63,9 @@ jobs:
           awk -v c="$total" 'BEGIN { exit (c < 85) ? 1 : 0 }'
 
       - name: Upload coverage HTML report
-        if: matrix.os == 'ubuntu-latest'
         run: go tool cover -html=coverage.out -o=coverage.html
 
       - name: Upload coverage artifact
-        if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-html

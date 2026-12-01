@@ -1,0 +1,52 @@
+name: Cross-platform
+
+# Windows and macOS legs of the test suite. They live apart from ci.yml
+# because the fleet CI policy (cue-policy ci_workflow.cue) only allows the
+# ubuntu runners there; Windows is a first-class leg for this library
+# (fake CLIs re-exec the test binary, paths are escaped in fixtures), so
+# the platform matrix must keep running. RELEASING.md requires both
+# workflows green on every leg before a tag.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Vet + Build + Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: go build ./...
+
+      - name: Test (race + shuffle + count=2)
+        run: go test -race -shuffle=on -count=2 ./...
+
+      - name: golangci-lint
+        run: go tool golangci-lint run --timeout=5m ./...

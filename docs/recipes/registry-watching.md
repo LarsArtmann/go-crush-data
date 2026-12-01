@@ -4,7 +4,7 @@ Dashboards and daemons want to react when Crush learns a new project. This
 library deliberately does not watch anything: watching needs fsnotify-class
 dependencies, and this module's contract is zero weight beyond
 `modernc.org/sqlite` (see the recorded non-decision in
-[ROADMAP.md](../ROADMAP.md)). Watching belongs to the consumer, and the
+[ROADMAP.md](../../ROADMAP.md)). Watching belongs to the consumer, and the
 composition is small: watch the **global data directory** (file watchers
 watch directories, not single files), filter events down to
 `projects.json`, debounce, then re-run `DiscoverProjects`.

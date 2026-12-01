@@ -16,6 +16,11 @@ on:
 permissions:
   contents: write
 
+# One publish at a time per ref; never cancel an in-flight release.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: GitHub Release from CHANGELOG
