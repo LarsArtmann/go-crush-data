@@ -150,6 +150,10 @@ renumbered, and deleting an item retires its ID for good.
       (G3, offer a registry-reading patch if invited); deja-vu#2949;
       occasional crush-tmux re-check for a natural thread. Run Phase G once mnemo merges too — `docs/upstream-filings.md`
       is the ledger.
+- [ ] **T79** Mindwalk: push the `sdk/go-crush-data` branch and open the
+      upstream PR adopting this library in the adapter/crush fork (needs a
+      user go-ahead before posting). 15m — `docs/upstream-filings.md`.
+      Source: docs/status/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 7.
 - [ ] **T36** Re-open stump-wtf/agent-trace#22 now that its stated
       precondition is met: an incremental read
       (`MessagesSince`/`IterMessagesSince`/`LastMessageRowID`/`MessageRowID`,
