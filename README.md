@@ -159,7 +159,7 @@ Databases without the required `sessions`/`messages` tables fail `Open` with
 go get github.com/LarsArtmann/go-crush-data
 ```
 
-Requires Go 1.26 or newer.
+Requires Go 1.27 or newer (the `go.mod` floor).
 
 ## Development
 

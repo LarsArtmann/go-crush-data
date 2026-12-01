@@ -15,6 +15,9 @@ lint gate, the test fixtures, or git history.
   ADVISORY in CI (`BASE_REV` arg): the range heuristic fires on real
   drift AND on vendor-set-neutral go.mod edits, so only the nix flake CI
   job proves it.
+  The no-argument mode also cannot catch "HEAD itself is inconsistent"
+  (it compares the working tree to HEAD); only `nix flake check` proves the
+  committed state.
 - **The flake pins the Go toolchain explicitly (`pkgs.go_1_27`), and it has
   to**: `nixpkgs`' default `go` is 1.26.8 while go.mod's floor is `go 1.27`,
   and every nix surface runs with `GOTOOLCHAIN=local`, so a missing pin fails

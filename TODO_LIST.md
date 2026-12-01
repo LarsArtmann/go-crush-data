@@ -83,6 +83,14 @@ renumbered, and deleting an item retires its ID for good.
       ritual (`run date`, reconcile the env header); restart the LSP when
       stale diagnostics persist; name `TestPartDiscriminatorsCensusShape` in
       the real-data rule line. Sources: docs/status/archived/2026-09-08_17-43_resume-origin-red-triage-summary-fields-t15.md §f 12/13, docs/status/archived/2026-09-08_17-45_todo-backlog-execution-and-self-review.md §f 25/26/40/46, docs/status/archived/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 40.
+- [ ] **T77** Re-run the heavy whole-registry census on the current tree
+      (`CRUSH_DATA_REAL_REGISTRY=<global dir> go test -run
+      TestPartDiscriminatorsCensusRegistry -timeout 45m .`): the 2026-09-08
+      all-time histogram predates the sqlite 1.61.0 bump and the
+      `sub_agent_report` part; the per-DB census on 2026-12-01 already
+      confirmed the nine-discriminator set, so this is the all-registry
+      confirmation. 45m — `realdata_test.go` `TestPartDiscriminatorsCensusRegistry`.
+      Source: docs/status/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 25.
 - [ ] **T63** README fixes: bump "Requires Go 1.26" to the go.mod floor 1.27;
       add the honest version-support claim (initial schema through the drift
       pin, probe-gated degradation); re-audit the schema-claims annotations
@@ -118,6 +126,13 @@ renumbered, and deleting an item retires its ID for good.
       installed (depends on T1). 10m — `.github/workflows/*.yml`
 
 ## External (waiting on GitHub UI, schedules, or upstream)
+
+- [ ] **T78** Watch the ubuntu-26 runner migration
+      (actions/runner-images#14748): `ci.yml` and `cross-platform.yml` use
+      the moving `ubuntu-latest` / `windows-latest` / `macos-latest` labels;
+      pin or adapt when the default image changes (Go 1.27 + sqlite are
+      pure Go, so the expected blast radius is small). Re-check on the next
+      red ubuntu leg. Source: docs/status/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md §f 14.
 
 - [ ] **T1** Install/enable the Renovate app (config validates; inert until
       the GitHub App is installed). The nix manager stays disabled
