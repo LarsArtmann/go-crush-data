@@ -260,7 +260,7 @@ active throughout and co-completed parts of the plan (attributed below).
    commits; user action, one command
 2. **User calls on T15 + ROADMAP summary fields** (g/2, g/3) → implement
    decided subset (each its own gate)
-3. **Dispatch release-watch.yml** after push; observe issue-or-noop
+~~3. **Dispatch release-watch.yml** after push; observe issue-or-noop~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
 4. **Cut v0.4.0** once origin green + decisions landed (Parked item;
    needs tag approval; CHANGELOG `[Unreleased]` is release-ready)
 5. Docs-health pass after this 50+-item session (T33 rule's first
@@ -268,11 +268,11 @@ active throughout and co-completed parts of the plan (attributed below).
    coherence)
 6. T35 daily: run `scripts/check-upstream-status.sh` (crush#3576
    already MERGED — Phase G1/G2 still gated on fix-PR merges)
-7. T34: observe first scheduled upstream-drift run (Mon 2026-09-14
+~~7. T34: observe first scheduled upstream-drift run (Mon 2026-09-14~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
    03:47 UTC)
 8. Verify CI green on origin after push (both matrices + bench trend
    re-baseline against the new committed baseline)
-9. bench.yml: confirm the trend job handles the regenerated baseline
+~~9. bench.yml: confirm the trend job handles the regenerated baseline~~ done — bench.yml runs green daily on the regenerated baseline (latest 2026-12-01 success, gh run list --workflow bench.yml)
    (first post-push run compares new-vs-new — expect ~0% deltas)
 10. CHANGELOG policy sentence: verification tooling counts as
     releasable when it ships an env-gated surface (CRUSH_DATA_* vars)
@@ -280,7 +280,7 @@ active throughout and co-completed parts of the plan (attributed below).
     probe-list test extension
 12. Summary fields (if approved): probes + Schema fields + scans +
     guard-list updates + godoc
-13. censusprobe: one execution run to validate the GlobalDataDir
+~~13. censusprobe: one execution run to validate the GlobalDataDir~~ done — scripts/censusprobe/main.go:38-40 defaults the registry path to crushdata.GlobalDataDir() + RegistryName
     default (e/7)
 14. Consider 30s per-DB census timeout with the wall-time arithmetic
     recorded (d/6) — or keep 60s and document why
@@ -288,11 +288,11 @@ active throughout and co-completed parts of the plan (attributed below).
     machine-local), but write that verdict next to the test
 16. Optional overnight `CRUSH_DATA_CENSUS_FULL=1` registry pass to pin
     the all-time histogram (todos-census precedent; c/3)
-17. file crush-daily issue/TODO: legacy_snapshot_test DSN needs
+~~17. file crush-daily issue/TODO: legacy_snapshot_test DSN needs~~ done — crush-daily opens with the file: prefix now (crush-daily internal/collector/collector_test.go:215, checked 2026-12-01)
     `file:` prefix (stray-file class bug, e/6)
 18. mindwalk repo TODO: investigate holding ~250 crush.db FDs + stalling
     concurrent `_txlock=immediate` readers (session FD hygiene)
-19. T36 flake.nix lint wrapper `"$@"` passthrough (still open)
+~~19. T36 flake.nix lint wrapper `"$@"` passthrough (still open)~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...)
 20. T37 drift-script negative-path self-test fixture (still open)
 21. T39 AGENTS process-rule batch: concurrent-session convention +
     external-filing checklist (e/3 adopts half of it now)
@@ -312,7 +312,7 @@ active throughout and co-completed parts of the plan (attributed below).
     recent entries — if upstream ever writes them locally, the histogram
     will show it; no action needed, but the observation is now recorded
     in AGENTS
-28. The 15:31 report's f/45 (overnight census) — superseded by f/16
+~~28. The 15:31 report's f/45 (overnight census) — superseded by f/16~~ **Won't implement — superseded in-report by the optional overnight census item; the whole-registry rerun is TODO_LIST T77.**
     here if pursued
 29. ROADMAP: prune decided entries (T28-inclusive now pinned; summary
     question still open) on the next docs-health pass
@@ -325,7 +325,7 @@ active throughout and co-completed parts of the plan (attributed below).
     tests) — verify godoc doesn't reference them as public API
 33. Release-notes check for v0.4.0: Unreleased section reads coherently
     after today's additions (benchmarks, census, lint bump, tripwire)
-34. Post-push: watch the first release-watch scheduled run (04:23 UTC
+~~34. Post-push: watch the first release-watch scheduled run (04:23 UTC~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
     tomorrow) for cron placement collisions with flake-update (04:23)
     — both at 04:23/04:17? verify no thundering herd on API limits
     (trivial, one look)
@@ -340,7 +340,7 @@ active throughout and co-completed parts of the plan (attributed below).
     priority)
 40. Session retrospective → AGENTS: add the "exclusive machine for
     baselines" rule (e/2) to tooling gotchas
-41. Add exhaustruct_v5's `allow-empty-returns: true`? Currently
+~~41. Add exhaustruct_v5's `allow-empty-returns: true`? Currently~~ **Won't implement — no empty-returns struct exists; revisit only if one is added.**
     unnecessary (both types ignored); revisit if new structs appear with
     error-yield idioms
 42. Verify the censusprobe G703 exclusion survives gosec upgrades
@@ -359,9 +359,9 @@ active throughout and co-completed parts of the plan (attributed below).
     dropping to 0 would go unnoticed — acceptable, note only
 48. If push happens: verify the fix commit 0842dd1's CI run on origin
     turns both matrices green (closing the 33d454d incident record)
-49. Update `docs/planning/...drift-hardening.md` mapping table note
+~~49. Update `docs/planning/...drift-hardening.md` mapping table note~~ **Won't implement — the planning file is a point-in-time snapshot; its mapping note is not maintained.**
     with "P9 evidence prepared; calls pending" if the user defers g/2-3
-50. Breathe. Then push (with permission) and cut v0.4.0.
+~~50. Breathe. Then push (with permission) and cut v0.4.0.~~ done — tag v0.4.0 exists (git tag)
 
 ---
 

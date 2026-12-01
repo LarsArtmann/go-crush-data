@@ -84,7 +84,7 @@ Impact: Critical / High / Medium / Low. Effort: S <30min / M 30min–2h / L >2h.
 | 2  | Run full docs-health pass: TODO_LIST ↔ FEATURES ↔ CHANGELOG ↔ reality; refresh FEATURES coverage number; annotate today's 3 status reports                               | High   | M      | Documentation |
 | 3  | Confirm pkg.go.dev rendered v0.4.0 (retry fetch URL; escalate only if still 404 after 24h)                                                                               | High   | S      | Documentation |
 | 4  | Add pkg.go.dev /fetch + proxy-version assertion step to release.yml                                                                                                      | Medium | S      | Quality       |
-| 5  | Add pre-tag green-CI gate script (block tag until latest run on HEAD succeeds)                                                                                           | Medium | M      | Quality       |
+| 5 **→ routed to TODO_LIST Low T55 row** | Add pre-tag green-CI gate script (block tag until latest run on HEAD succeeds) | Medium | M | Quality |
 | 6  | Encode release sequence as `scripts/release.sh` incl. docs-health reminder as final step                                                                                 | Medium | M      | Quality       |
 | 7  | Mindwalk: push `sdk/go-crush-data` branch + open upstream PR (needs your go-ahead, g-1)                                                                                  | High   | S      | Feature       |
 | 8  | Review crush-daily for order-sensitivity to the v0.4.0 `rowid` message ordering (part-kind counts are order-insensitive; verify nothing else iterates order-dependently) | Medium | S      | Quality       |
@@ -99,8 +99,8 @@ Impact: Critical / High / Medium / Low. Effort: S <30min / M 30min–2h / L >2h.
 | 17 | Next crush stable release: full upstream verification cadence (bump pin, drift script, real-data sweeps, schema snapshot regen, AGENTS.md last-verified note)            | High   | L      | External      |
 | 18 | Re-run registry census after the next upstream release or next large local indexing session (tripwire freshness)                                                         | Low    | L      | Quality       |
 | 19 | Real frozen pre-2025-08-12 DB (no `sessions.todos`) end-to-end test alongside the column-drop fixture test                                                               | Low    | M      | Quality       |
-| 20 | benchstat compare of regenerated baseline vs first post-release trend run                                                                                                | Low    | S      | Quality       |
-| 21 | Note the gh `--commit=<short-sha>` empty-result quirk in AGENTS.md tooling gotchas                                                                                       | Low    | S      | Documentation |
+| 20 **→ routed to TODO_LIST Low T51 row** | benchstat compare of regenerated baseline vs first post-release trend run | Low | S | Quality |
+| ~~21~~ **Won't implement — unverified claim; AGENTS.md is at its line budget and the quirk was never reproduced.** | ~~Note the gh `--commit=<short-sha>` empty-result quirk in AGENTS.md tooling gotchas~~ | ~~Low~~ | ~~S~~ | ~~Documentation~~ |
 | 22 | Re-run ecosystem review sweep for NEW Go readers of crush.db since `docs/ecosystem-implementation-review.md`                                                             | Low    | M      | Documentation |
 | 23 | ROADMAP: consider an optional typed `DecodeSessionTodos` helper (RawMessage pass-through stays the default contract)                                                     | Low    | S      | Feature       |
 | 24 | Phase G adoption-suggestion comments once both upstream fix PRs merge (drafts in campaign plan)                                                                          | Medium | M      | External      |

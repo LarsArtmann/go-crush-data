@@ -282,7 +282,7 @@ messages.go:90 / types.go:80 on the current tree.
 
 **Quality/polish:**
 
-30. Add `ExampleDB_IterMessagesSince` for the streaming variant. 10m.
+30. Add `ExampleDB_IterMessagesSince` for the streaming variant. 10m. **→ routed to TODO_LIST Low T56 row**
 31. Consider a `MessageRowID` validity helper/doc for "cursor from another
     database" misuse (doc-level only). 15m.
 32. Table-align the new rows in `docs/upstream-filings.md` (cosmetic). 5m.
@@ -293,9 +293,9 @@ messages.go:90 / types.go:80 on the current tree.
 35. Keep `verify-all.sh` the single green baseline after any interleaved
     foreign change (standing rule; it caught nothing this time but the
     tree moved 3 weeks' worth).
-36. Consider folding `sweepIncremental` into the registry census output
+~~36. Consider folding `sweepIncremental` into the registry census output~~ **Won't implement — two tripwires with different budgets; merging them couples a 45m registry run to the per-DB census.**
     (one pass, both tripwires). 45m.
-37. Windows CI: confirm the new tests on the windows leg (no POSIX
+~~37. Windows CI: confirm the new tests on the windows leg (no POSIX~~ done — windows and macos legs green on origin (ci.yml run 2026-12-01 09:55 UTC success); the legs moved to cross-platform.yml in 0.7.0
     assumptions were made; verify once). 5m review.
 38. go.mod floor ↔ flake pin: the documented coupling worked; consider a
     one-line pre-push reminder in RELEASING.md. 10m.
@@ -309,14 +309,14 @@ messages.go:90 / types.go:80 on the current tree.
 41. Typed registry events — non-decision stands; revisit if agent-trace
     adopts.
 42. `Sessions` iterator variant (`IterSessions`, ROADMAP raw idea).
-43. `ReadFileVersions` (ROADMAP raw idea).
+43. `ReadFileVersions` (ROADMAP raw idea). **→ routed to ROADMAP files-table snapshots (ReadFileVersions) entry**
 44. Stats: incremental day aggregation for dashboards (only if a consumer
     asks; parity SQL is law).
 45. Schema snapshot doc for the next upstream stable (standing cadence
     output, `genschema`).
 46. Keep `MessageRowID` out of `Session` (no session-level watermark
     field) unless a tailer asks — recorded anti-YAGNI note. 5m doc check.
-47. Evaluate `errors.AsType` migration candidates per go-error-
+~~47. Evaluate `errors.AsType` migration candidates per go-error-~~ done — no errors.As call exists in the library (rg errors.As *.go, 2026-12-01); nothing to migrate
     modernization (quick erraudit pass on new code). 15m.
 48. Coverage: keep ≥85% gate; current 91.4% local — re-measure after the
     next feature, not before. (standing)

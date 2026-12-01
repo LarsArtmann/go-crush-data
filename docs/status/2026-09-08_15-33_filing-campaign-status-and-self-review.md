@@ -184,7 +184,7 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
    comment.
 10. deja-vu #2949: monitor for maintainer reply to the delta comment
     (their `unixGuess` heuristics vs our census — useful cross-validation).
-11. crunch#22: monitor reply; offer a registry-reading patch if invited.
+11. crunch#22: monitor reply; offer a registry-reading patch if invited. **→ routed to TODO_LIST External T35 row**
 12. crush-tmux: re-check occasionally for a natural thread (skipped today
     per plan condition).
 13. Consider a courtesy note to observer (deepest parts parser; not in the
@@ -206,7 +206,7 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
     `scripts/`/`cmd/` (build-breaker prevention).
 19. Add CHANGELOG entry (or explicit convention note) recording the external
     filings, so T9/T20's deletion from TODO_LIST has a trace.
-20. Generalize censusprobe's hardcoded `/home/lars/...` registry path to an
+~~20. Generalize censusprobe's hardcoded `/home/lars/...` registry path to an~~ done — scripts/censusprobe/main.go:38 reads CENSUSPROBE_REGISTRY and defaults to GlobalDataDir(); AGENTS.md names it scratch tooling
     env var (public-repo polish), or move it to the private consumer repo.
 21. Leave a header comment in `scripts/censusprobe/main.go` marking it the
     canonical location, so the concurrent session stops writing to root.
@@ -216,7 +216,7 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
     immediately before posting" to the campaign plan template.
 24. Verify mnemo's CI matrix runs Windows (my test sets USERPROFILE —
     untested on their runner until their CI executes).
-25. Watch openusage's CI on #357 (cgo build on their matrix; my local build
+~~25. Watch openusage's CI on #357 (cgo build on their matrix; my local build~~ done — openusage#357 MERGED (scripts/check-upstream-status.sh, 2026-12-01)
     is not their CI).
 
 **Existing TODO_LIST debt (cite IDs; unchanged by this session):**
@@ -233,9 +233,9 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
     API break).
 33. T16 Stats parity real-data cross-check vs crush-daily collector.
 34. T17 GitHub Action: issue on new crush stable release.
-35. T18 verification-session fuzz cadence (`DecodeParts`/`DecodeTodos`).
-36. T19 cite `projects.Register()` sort in the dedupe doc comment.
-37. T21 investigate the `crush.db?_loc=auto` stray file (trash once
+~~35. T18 verification-session fuzz cadence (`DecodeParts`/`DecodeTodos`).~~ done — fuzz_test.go has FuzzDecodeParts/FuzzDecodeTodos; nightly fuzz.yml green (latest 2026-12-01 success)
+~~36. T19 cite `projects.Register()` sort in the dedupe doc comment.~~ done — discover.go:247 cites projects.Register() sort
+~~37. T21 investigate the `crush.db?_loc=auto` stray file (trash once~~ done — trashed 2026-09-08; documented in docs/dev/storage-facts.md (data-dir quirk)
     understood).
 38. T23 `nix flake check --all-systems` in CI (aarch64/darwin uncovered).
 39. T24 benchmarks: `BenchmarkIterMessages` + regenerate baseline.
@@ -243,13 +243,13 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
 41. T27 registry parse tolerates unknown top-level keys test.
 42. T28 decide + pin summary-message day-filter semantics.
 43. T29 shellcheck in devShell over `scripts/`.
-44. T30 restore-or-accept the ~15 compressed annotation bodies in archived
+~~44. T30 restore-or-accept the ~15 compressed annotation bodies in archived~~ **Won't implement — archived annotation bodies are closed history; compressed or not, no reader decision depends on them.**
     reports.
-45. T31 archived→archived reference sweep.
+~~45. T31 archived→archived reference sweep.~~ done — sweep 2026-12-01: the only docs/status/2026- or docs/planning/2026- reference inside docs/status/archived/ is this row itself
 46. T32 `-cover` in docs-health gate; refresh stale FEATURES coverage.
 47. T33 docs-health cadence rule into AGENTS.md.
 48. T1 Renovate app install (T7 depends on it).
-49. T34 observe first scheduled upstream-drift run (2026-09-14).
+~~49. T34 observe first scheduled upstream-drift run (2026-09-14).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
 50. G-endgame prep: if #3740's merge-into-crush offer gets traction, have
     the transfer checklist ready (module path, CI, census fixtures) — but
     only if the maintainer bites.

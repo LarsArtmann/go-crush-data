@@ -99,13 +99,13 @@ at report time.
 
 | #  | Task                                                                                                      | Size    | Resolution                                                                 |
 | -- | --------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
-| 1  | Rewrite TODO_LIST.md (delete done tiers, keep open remainder)                                             | 10m     | done at `88012fe`                                                          |
+| ~~1~~ done — TODO_LIST.md holds open items only (docs-health pass 2026-12-01) | ~~Rewrite TODO_LIST.md (delete done tiers, keep open remainder)~~ | ~~10m~~ | ~~done at `88012fe`~~ |
 | 2  | Update AGENTS.md (gate command with pipefail, scripts/, workflows, bench baseline, examples, API changes) | 15m     | done at `88012fe`                                                          |
 | 3  | Final full gate incl. actionlint                                                                          | 5m      | done at `88012fe` (run twice)                                              |
 | 4  | Real-DB smoke test re-run                                                                                 | 5m      | done at `88012fe`                                                          |
 | 5  | Measure + record coverage % in FEATURES/README                                                            | 5m      | done at `88012fe` (87.8%)                                                  |
 | 6  | Commit (curated series or daemon) + push — user decision                                                  | —       | done — daemon committed `9b4d346`, pushed                                  |
-| 7  | Cut v0.2.0 per RELEASING.md — user decision                                                               | 15m     | done at `6948933`                                                          |
+| ~~7~~ done — tag v0.2.0 exists (git tag) | ~~Cut v0.2.0 per RELEASING.md — user decision~~ | ~~15m~~ | ~~done at `6948933`~~ |
 | 8  | Observe release workflow on the v0.2.0 tag; tick RELEASING checklist                                      | 10m     | done at `6948933`                                                          |
 | 9  | Observe first nightly fuzz run (03:17 UTC)                                                                | 5m      | still open — TODO_LIST (external)                                          |
 | 10 | Observe first bench-trend run; sanity-check the summary render                                            | 5m      | done — green on the v0.2.0 push                                            |
@@ -121,7 +121,7 @@ at report time.
 | 20 | Pin `ReadFiles` empty-path filtering                                                                      | 10m     | done at `770b69d`                                                          |
 | 21 | Pin combined `Day + Limit` filter composition                                                             | 10m     | done at `770b69d`                                                          |
 | 22 | Pin messages legacy-schema NULL substitution (model/provider/finished)                                    | 10m     | done — already covered (verified), `dd64a2d`                               |
-| 23 | WAL concurrency: exercise `Messages` concurrently, not just `Sessions`                                    | 15m     | done at `0822d70`                                                          |
+| ~~23~~ done — TestMessagesConcurrentWithWALWriter in stress_writers_test.go | ~~WAL concurrency: exercise `Messages` concurrently, not just `Sessions`~~ | ~~15m~~ | ~~done at `0822d70`~~ |
 | 24 | Document/pin `Models`/`Providers` DISTINCT ordering (undefined today)                                     | 10m     | done at `770b69d` (ORDER BY added + pinned)                                |
 | 25 | Stats day filter on legacy schema combo test                                                              | 10m     | done at `dd64a2d`                                                          |
 | 26 | Benchmarks: add `BenchmarkMessages`, `BenchmarkAgentGraph` to trend                                       | 20m     | done at `581658b`                                                          |
@@ -130,7 +130,7 @@ at report time.
 | 29 | `windowsLocalAppData` on real Windows (matrix leg covers it)                                              | —       | done — matrix leg green at `c7482e2`                                       |
 | 30 | Live coverage badge via codecov/artifact (replaces static)                                                | 30m     | **Won't implement — D2 decided: static kept (ROADMAP non-decision)**       |
 | 31 | pkg.go.dev re-verification after v0.2.0 crawl                                                             | 5m      | still open — TODO_LIST                                                     |
-| 32 | CODEOWNERS file                                                                                           | 5m      | done at `80d1b34`                                                          |
+| ~~32~~ done — CODEOWNERS exists in the repo root | ~~CODEOWNERS file~~ | ~~5m~~ | ~~done at `80d1b34`~~ |
 | 33 | SECURITY.md (reporting policy; read-only lib, tiny surface)                                               | 15m     | done at `80d1b34`                                                          |
 | 34 | `DecodeTodos` helper when 2nd consumer appears (ROADMAP idea)                                             | 60m     | NOT-DO — ROADMAP raw idea (needs a 2nd consumer)                           |
 | 35 | Streaming message iterator (ROADMAP idea; needs consumer)                                                 | 90m     | NOT-DO — ROADMAP raw idea                                                  |
@@ -144,7 +144,7 @@ at report time.
 | 43 | Fuzz `loadRegistry` JSON shape (registryFile)                                                             | 15m     | done at `0822d70` (`FuzzLoadRegistry`)                                     |
 | 44 | CLI-fallback: fake CLI emitting exit-nonzero + partial JSON → error path pin                              | 10m     | done at `dd64a2d`                                                          |
 | 45 | `DiscoverProjects` result ordering pin (sorted by DataDir)                                                | 5m      | done at `770b69d`                                                          |
-| 46 | LSP restart + diagnostics cleanup (process hygiene)                                                       | 5m      | done — executed in the 23:04 session                                       |
+| ~~46~~ **Won't implement — session hygiene, not repository work.** | ~~LSP restart + diagnostics cleanup (process hygiene)~~ | ~~5m~~ | ~~done — executed in the 23:04 session~~ |
 | 47 | Sweep `//nolint` directives for staleness quarterly                                                       | 15m     | done at `f679a90` (13 directives, all rationale'd; recurrence is by habit) |
 | 48 | gosec G701 taint false positive: upstream minimal repro + issue                                           | 30m     | still open — TODO_LIST (nolint sufficient meanwhile)                       |
 | 49 | Evaluate `nix flake update` cadence vs Renovate nix manager overlap                                       | 10m     | done at `f679a90` — Renovate nix manager disabled                          |

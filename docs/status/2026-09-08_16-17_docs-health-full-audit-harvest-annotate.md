@@ -204,7 +204,7 @@ Session-borne items beyond it:
 | 4  | Observe one green registry-census run, then close T10 (p3.7 docs + CHANGELOG entry)            | 30m+ |
 | 5  | T24: regenerate the bench baseline with `BenchmarkIterMessages` (`-count=6` + benchstat)       | 1h   |
 | 6  | T22 quick win: `exhaustruct` → `exhaustruct_v5` (deprecation warning on every lint run)        | 15m  |
-| 7  | T36 quick win: flake lint app `"$@"` pass-through (trap verified still present this session)   | 15m  |
+| ~~7~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...) | ~~T36 quick win: flake lint app `"$@"` pass-through (trap verified still present this session)~~ | ~~15m~~ |
 | 8  | Write the completeness checker as a real script (item e/3) instead of ad-hoc awk               | 30m  |
 | 9  | T41: one-command upstream-status helper (makes T35's daily pass mechanical)                    | 30m  |
 | 10 | T42: CI guard against root `package main` files (the origin-red class, mechanically closed)    | 30m  |
