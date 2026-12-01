@@ -93,12 +93,12 @@ Go repos only; the Rust/TS repos (tokscale, CASS, history-viewer,
 cli-continues) get nothing to consume — at most a courtesy link to the
 ecosystem review where on-topic.
 
-- [ ] **G1** openusage Issue/Discussion: consider go-crush-data for the
+~~- [ ] **G1** openusage Issue/Discussion: consider go-crush-data for the~~ routed to TODO_LIST External T35 row (G1 unblocked, needs user go-ahead)
       crush provider. Selling points: schema-drift probing (their #1
       silent-breakage risk), correct registry resolution incl.
       CRUSH_GLOBAL_DATA, and a pure-Go driver story (modernc — dropping
       their cgo/mattn build dependency entirely). 12m
-- [ ] **G2** mnemo Issue: same suggestion; they already use modernc, so
+~~- [ ] **G2** mnemo Issue: same suggestion; they already use modernc, so~~ routed to TODO_LIST External T35 row (G2 blocked on mnemo#22 merge)
       adoption costs zero driver change; replaces their hardcoded
       columns + ~/.crush/crush.db path with probed, registry-driven
       reads. 12m

@@ -53,10 +53,10 @@ renumbered, and deleting an item retires its ID for good.
 - [ ] **T55** Encode the release sequence as `scripts/release.sh`, ending
       with the docs-health reminder (RELEASING.md is the prose; the script
       is the enforcement). Source: docs/status/archived/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 6.
-- [ ] **T56** Godoc examples: `ExampleSchema_MissingCapabilities`,
-      `ExampleDB_IterMessagesSince`, and a summary-skip demo inside
-      `ExampleDB_Messages` (cheap godoc polish for the probe + streaming
-      surface). Source: docs/status/archived/2026-09-08_17-43_resume-origin-red-triage-summary-fields-t15.md §f 21/22 + docs/status/archived/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 30.
+- [ ] **T56** Godoc examples (cheap godoc polish for the probe + streaming
+      surface): `ExampleSchema_MissingCapabilities`; the streaming variant
+      example `ExampleDB_IterMessagesSince`; and a summary-skip demo inside
+      `ExampleDB_Messages`. Source: docs/status/archived/2026-09-08_17-43_resume-origin-red-triage-summary-fields-t15.md §f 21/22 + docs/status/archived/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 30.
 - [ ] **T57** Pin the `initial.sql` content hash in
       `scripts/check-upstream-drift.sh` (name-only match today) and extend
       `--self-test` to prove the new guard fires — an in-place
@@ -145,9 +145,10 @@ renumbered, and deleting an item retires its ID for good.
       UNBLOCKED — Phase G adoption suggestion for openusage drafted in the
       campaign plan, needs user go-ahead), mnemo#22 still open (G2 gate),
       #3740 quiet, crush#3580/#3581 still open). Also in the daily sweep:
-      reply to maintainer responses within 24h; deja-vu#2949 and
-      crunch#22 (G3) replies; occasional crush-tmux re-check for a natural
-      thread. Run Phase G once mnemo merges too — `docs/upstream-filings.md`
+      reply to maintainer responses within 24h: address openusage#357 /
+      mnemo#22 reviewers if comments appear, send the crunch#22 monitor reply
+      (G3, offer a registry-reading patch if invited); deja-vu#2949;
+      occasional crush-tmux re-check for a natural thread. Run Phase G once mnemo merges too — `docs/upstream-filings.md`
       is the ledger.
 - [ ] **T36** Re-open stump-wtf/agent-trace#22 now that its stated
       precondition is met: an incremental read
