@@ -54,7 +54,7 @@
 // A message's content is stored as a JSON array in the messages.parts
 // column. Each entry is an envelope of the shape {"type": ..., "data": {...}}
 // where type selects the part kind and data carries its payload. Crush
-// v0.99.0 writes eight discriminators:
+// v0.104.0 writes nine discriminators:
 //
 //	text          → [TextPart]
 //	reasoning     → [ReasoningPart]
@@ -62,6 +62,7 @@
 //	tool_result   → [ToolResultPart]
 //	finish        → [FinishPart]
 //	shell_command → [ShellCommandPart]
+//	sub_agent_report → [SubAgentReportPart]
 //	image_url     → [UnknownPart] (attachment pass-through; not decoded)
 //	binary        → [UnknownPart] (attachment pass-through; not decoded)
 //
@@ -71,5 +72,6 @@
 // decoding is available via [DecodeParts]). Typeless entries (empty type with
 // null data) are skipped — Crush has always written them. The known set is
 // pinned against real databases by the census tripwires in realdata_test.go,
-// which fail loudly when an upstream release adds a ninth discriminator.
+// which fail loudly when an upstream release adds a discriminator beyond the
+// nine (that is how v0.100.0's sub_agent_report was caught).
 package crushdata

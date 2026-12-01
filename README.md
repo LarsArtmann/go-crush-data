@@ -71,7 +71,7 @@ func main() {
 
 Messages decode their `parts` JSON into a sealed type — type-switch over
 `crushdata.TextPart`, `ToolCallPart`, `ToolResultPart`, `ReasoningPart`,
-`FinishPart`, `ShellCommandPart`, and `UnknownPart` (forward compatibility:
+`FinishPart`, `ShellCommandPart`, `SubAgentReportPart`, and `UnknownPart` (forward compatibility:
 parts Crush invents tomorrow pass through instead of failing):
 
 ```go

@@ -32,7 +32,19 @@ script, and its `release-notice` job opens a tracking issue automatically
 when a new stable release lands — the cadence has a trigger, not just a
 memory.
 
-Last verified: **v0.99.0 @ e38655a** (2026-11-04, cadence run for issues
+Last verified: **v0.104.0 @ cb76d94d** (2026-12-01, pin jumped v0.99.0 →
+v0.104.0). Drift found and handled: `messages.model_name` (v0.101.0,
+promoted to probed: `Message.ModelName`), two skill-override config tables
+`disabled_skills`/`enabled_skills` (v0.101.0, document-exempt, unread), and
+a ninth parts discriminator `sub_agent_report` (v0.100.0, surfaced by the
+`TestPartDiscriminatorsCensusShape` tripwire on real data, now decoded as
+`SubAgentReportPart`) plus `text.context` (v0.100.0) and
+`tool_call.started_at_ms` / `tool_result.finished_at_ms` (v0.102.0, unix
+milliseconds, unlike every column timestamp). `projects.json` is
+written atomically behind a `projects.json.lock` since v0.100.0 (this
+library only reads it). Todos shape unchanged.
+
+Previous verification: **v0.99.0 @ e38655a** (2026-11-04, cadence run for issues
 #2/#4/#5/#6/#8/#10/#11 — pin jumped v0.92.0 → v0.99.0 in one pass). Drift
 found and handled: 4 prism columns + sessions.channel (promoted to probed,
 read API: `Message.Prism*`, `Session.Channel` — the CHANGELOG's `[0.6.0]` section), 2

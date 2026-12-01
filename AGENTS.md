@@ -79,7 +79,7 @@ flake-update, upstream-drift — all tagged to pinned action SHAs),
 `docs/benchmarks/baseline-benchmarks.txt`
 (benchstat baseline for the bench.yml trend; regenerate via
 `go test -bench . -count=6 | tee …`), `example_test.go` (runnable examples),
-`docs/storage-schema-v0.99.0.md` + `.sql` (per-release verified schema
+`docs/storage-schema-v0.104.0.md` + `.sql` (per-release verified schema
 snapshot; guarded by `TestFixtureSchemaMatchesUpstreamSnapshot`),
 `docs/upstream-filings.md` (ledger of everything filed on other repos),
 `docs/ecosystem-implementation-review.md` (source-verified comparison of

@@ -23,6 +23,44 @@ API, behavior, packaging, and CI-visible contracts. Doc-only edits
 
 - Nothing yet.
 
+## [0.7.0] - 2026-12-01
+
+### Added
+
+- `SubAgentReportPart` — the result a detached subagent reports back
+  (`{label, output, failed, model}`), which Crush writes as the
+  `sub_agent_report` parts discriminator since v0.100.0 on a user-role
+  message. Before this release those entries decoded as `UnknownPart`;
+  the parts census tripwire caught the new discriminator on real data.
+- `TextPart.Context` (text sent to the model ahead of the prompt, v0.100.0)
+  and `TextPart.Hidden` (a generated continuation that is not shown as
+  typed input).
+- `ToolCallPart.StartedAtMs` and `ToolResultPart.FinishedAtMs` — the tool
+  timing Crush records since v0.102.0, in unix milliseconds (unlike the
+  column timestamps, which are seconds); 0 on rows that predate them.
+- `Message.ModelName` — the resolved display name of the model at the time
+  the message was created (the `messages.model_name` column Crush added in
+  v0.101.0), read through a probed capability like the Prism fields, so
+  databases that predate the column keep working. Carried by both read
+  paths (`Messages` and `IterMessages`).
+- `Schema.MessagesModelName`, reported by `MissingColumns` and
+  `MissingCapabilities`.
+
+### Changed
+
+- Upstream verification pin moved from v0.99.0 to **v0.104.0** (commit
+  `cb76d94d`): the drift guard list covers the two migrations that landed
+  between them (`messages.model_name`, probed; the `disabled_skills` /
+  `enabled_skills` config tables, document-exempt and unread), and the
+  generated schema snapshot is `docs/storage-schema-v0.104.0.sql`.
+- CI is split into the `CI` workflow (ubuntu: guards, coverage, lint,
+  govulncheck, flake check) and the `Cross-platform` workflow (windows and
+  macos test legs), so `.github/workflows/ci.yml` satisfies the fleet workflow policy while
+  the platform matrix keeps running. Releases require both green.
+- The monthly flake-lock workflow commits its verified bump to `master`
+  directly instead of opening a pull request, which GitHub rejected with
+  "Resource not accessible by integration".
+
 ## [0.6.0] - 2026-11-05
 
 ### Added
@@ -157,8 +195,9 @@ API, behavior, packaging, and CI-visible contracts. Doc-only edits
   now diffs that snapshot on every run, and
   `TestFixtureSchemaMatchesUpstreamSnapshot` requires the fixture DDL to
   cover every table and column of it (the fixture gains the previously
-  missing `files` table). Human-readable companion:
-  `docs/storage-schema-v0.99.0.md`.
+  missing `files` table). Human-readable companion: the storage-schema
+  v0.99.0 markdown snapshot under `docs/` (superseded per release by the
+  snapshot of the currently pinned Crush version).
 - CI hardening against known failure classes: a root-`package main` guard
   (`scripts/check-root-package-main.sh`, ubuntu CI leg) fails fast on the
   build-breaker that kept CI and the benchmark trend red for hours on
@@ -418,6 +457,7 @@ mindwalk fork.
   gate in CI, govulncheck.
 
 [Unreleased]: https://github.com/LarsArtmann/go-crush-data/compare/v0.6.0...HEAD
+[0.7.0]: https://github.com/LarsArtmann/go-crush-data/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/LarsArtmann/go-crush-data/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/LarsArtmann/go-crush-data/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/LarsArtmann/go-crush-data/compare/v0.3.0...v0.4.0
