@@ -1,5 +1,9 @@
 # Status Report — Docs-Health Full Audit: Verify, Harvest, Annotate, Archive, 2026-09-08 16:17
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 **Session scope:** execute the `docs-health` skill as a full AUDIT over all
 26 `**/2026-0*` files: VERIFY the six living docs against code/git/CI,
 HARVEST forward-looking items, ANNOTATE every numbered item inline,
@@ -196,18 +200,18 @@ Verifiably complete this session; evidence cited.
 TODO_LIST.md (T1, T6–T7, T10–T46, Parked) is the canonical backlog.
 Session-borne items beyond it:
 
-| #  | Task                                                                                           | Size |
-| -- | ---------------------------------------------------------------------------------------------- | ---- |
-| ~~1~~ done — origin green: ci.yml run 2026-12-01 09:55 UTC success | ~~**Push master (T45)** — origin red; local green; unblocks CI/bench and T3-class verification~~ | ~~5m~~ |
-| ~~2~~ done — both reports annotated and archived in the 2026-12-01 docs-health pass | ~~Annotate + archive the 15-31/15-33 reports once their sessions go quiet (docs-health ANNOTATE)~~ | ~~30m~~ |
-| ~~3~~ done — AGENTS.md carries the "Docs-health cadence (T33)" rule | ~~Ratify + land T33 (cadence rule) — then it self-enforces item 2~~ | ~~15m~~ |
-| ~~4~~ done — census runs recorded in docs/dev/storage-facts.md; T10 retired | ~~Observe one green registry-census run, then close T10 (p3.7 docs + CHANGELOG entry)~~ | ~~30m+~~ |
-| ~~5~~ done — docs/benchmarks/baseline-benchmarks.txt regenerated; bench.yml green 2026-12-01 | ~~T24: regenerate the bench baseline with `BenchmarkIterMessages` (`-count=6` + benchstat)~~ | ~~1h~~ |
-| ~~6~~ done — go.mod requires dev.gaijin.team/go/exhaustruct/v5 v5.0.3 | ~~T22 quick win: `exhaustruct` → `exhaustruct_v5` (deprecation warning on every lint run)~~ | ~~15m~~ |
-| ~~7~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...) | ~~T36 quick win: flake lint app `"$@"` pass-through (trap verified still present this session)~~ | ~~15m~~ |
-| 8 **→ routed to TODO_LIST Low T72 row** | Write the completeness checker as a real script (item e/3) instead of ad-hoc awk | 30m |
-| ~~9~~ done — scripts/check-upstream-status.sh exists | ~~T41: one-command upstream-status helper (makes T35's daily pass mechanical)~~ | ~~30m~~ |
-| ~~10~~ done — scripts/check-root-package-main.sh runs in ci.yml | ~~T42: CI guard against root `package main` files (the origin-red class, mechanically closed)~~ | ~~30m~~ |
+| #                                                                                            | Task                                                                                               | Size     |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------- |
+| ~~1~~ done — origin green: ci.yml run 2026-12-01 09:55 UTC success                           | ~~**Push master (T45)** — origin red; local green; unblocks CI/bench and T3-class verification~~   | ~~5m~~   |
+| ~~2~~ done — both reports annotated and archived in the 2026-12-01 docs-health pass          | ~~Annotate + archive the 15-31/15-33 reports once their sessions go quiet (docs-health ANNOTATE)~~ | ~~30m~~  |
+| ~~3~~ done — AGENTS.md carries the "Docs-health cadence (T33)" rule                          | ~~Ratify + land T33 (cadence rule) — then it self-enforces item 2~~                                | ~~15m~~  |
+| ~~4~~ done — census runs recorded in docs/dev/storage-facts.md; T10 retired                  | ~~Observe one green registry-census run, then close T10 (p3.7 docs + CHANGELOG entry)~~            | ~~30m+~~ |
+| ~~5~~ done — docs/benchmarks/baseline-benchmarks.txt regenerated; bench.yml green 2026-12-01 | ~~T24: regenerate the bench baseline with `BenchmarkIterMessages` (`-count=6` + benchstat)~~       | ~~1h~~   |
+| ~~6~~ done — go.mod requires dev.gaijin.team/go/exhaustruct/v5 v5.0.3                        | ~~T22 quick win: `exhaustruct` → `exhaustruct_v5` (deprecation warning on every lint run)~~        | ~~15m~~  |
+| ~~7~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...)      | ~~T36 quick win: flake lint app `"$@"` pass-through (trap verified still present this session)~~   | ~~15m~~  |
+| 8 **→ routed to TODO_LIST Low T72 row**                                                      | Write the completeness checker as a real script (item e/3) instead of ad-hoc awk                   | 30m      |
+| ~~9~~ done — scripts/check-upstream-status.sh exists                                         | ~~T41: one-command upstream-status helper (makes T35's daily pass mechanical)~~                    | ~~30m~~  |
+| ~~10~~ done — scripts/check-root-package-main.sh runs in ci.yml                              | ~~T42: CI guard against root `package main` files (the origin-red class, mechanically closed)~~    | ~~30m~~  |
 
 (10 real items — the rest of the backlog is unchanged and lives in
 TODO_LIST.md.)

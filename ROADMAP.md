@@ -52,7 +52,7 @@ release and filing work touches.
   verify-before-filing gates) into a reusable doc. Graduates when a
   second campaign actually starts; until then the campaign plan file
   is the record. Source:
-  docs/status/2026-09-08_filing-campaign-plan.md.
+  docs/status/archived/2026-09-08_filing-campaign-plan.md.
 - **CI real-data sweep against a seeded fixture DB** — run the
   `TestAllAPIOnRealDatabase` sweep shape in CI against a checked-in
   fixture so the sweep logic is exercised without local data. Source:

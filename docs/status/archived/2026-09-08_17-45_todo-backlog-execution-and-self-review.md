@@ -1,5 +1,9 @@
 # Status report — TODO-backlog execution + self-review (2026-09-08 17:45)
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 Session scope: execute the TODO_LIST backlog end-to-end. A **concurrent
 session worked the same tree simultaneously** (auto-commit daemon +
 interleaved commits) — parts of the backlog were closed by it; this report
@@ -197,12 +201,12 @@ refresh (golangci v2.13.2, vendorHash), benchmark baseline regen + CHANGELOG.
    no new CI job runs until this happens.
 2. After push: watch the first CI run of the new steps (root-package-main,
    drift self-test) + bench trend vs new baseline.
-~~3. Manually `workflow_dispatch` upstream-drift.yml post-push; verify both~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml) incl. release-notice path
+   ~~3. Manually `workflow_dispatch` upstream-drift.yml post-push; verify both~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml) incl. release-notice path
    jobs incl. release-notice no-op path.
-4. Decide T15 (`MissingCapabilities()` vs `MissingColumns()` — being
+3. Decide T15 (`MissingCapabilities()` vs `MissingColumns()` — being
    triaged in the concurrent session's report; do not double-decide).
-5. Cut **v0.4.0** once [Unreleased] settles + green origin (needs approval).
-6. Draft v0.4.0 release notes from [Unreleased] sections.
+4. Cut **v0.4.0** once [Unreleased] settles + green origin (needs approval).
+5. Draft v0.4.0 release notes from [Unreleased] sections.
 
 **Upstream / campaign:**
 
@@ -215,8 +219,8 @@ refresh (golangci v2.13.2, vendorHash), benchmark baseline regen + CHANGELOG.
 11. G2 mnemo adoption issue once #22 merges.
 12. Watch crush#3581 (zstd): if it lands without an in-band encoding
     marker, file the reader-breakage follow-up (matrix from #3580).
-~~13. Observe first SCHEDULED drift run (T34, Mon 2026-09-14 03:47 UTC).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
-14. When the next crush stable ships: run the full AGENTS cadence incl. new
+    ~~13. Observe first SCHEDULED drift run (T34, Mon 2026-09-14 03:47 UTC).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
+13. When the next crush stable ships: run the full AGENTS cadence incl. new
     step 5 (genschema snapshot rename + fixture guard + doc refresh).
 
 **Hardening / correctness:**
@@ -259,20 +263,20 @@ refresh (golangci v2.13.2, vendorHash), benchmark baseline regen + CHANGELOG.
 32. genschema: fail loudly when a migration file has neither Up nor Down
     markers (currently silently skipped).
 33. verify-all: print per-step durations in the summary.
-~~34. Consider retiring or documenting censusprobe's relationship to the~~ done — documented: AGENTS.md architecture section names scripts/censusprobe as machine-local scratch tooling
+    ~~34. Consider retiring or documenting censusprobe's relationship to the~~ done — documented: AGENTS.md architecture section names scripts/censusprobe as machine-local scratch tooling
     registry census test (overlap exists now).
-35. Add a fixture with a pre-existing `files` table row to prove fixture
+34. Add a fixture with a pre-existing `files` table row to prove fixture
     fidelity end-to-end (currently the table exists but is never written).
-~~36. README: nothing new needed (scripts are dev-facing) — verify that~~ done — README checked 2026-12-01: Go floor corrected to 1.27; scripts stay undocumented as dev-facing
+    ~~36. README: nothing new needed (scripts are dev-facing) — verify that~~ done — README checked 2026-12-01: Go floor corrected to 1.27; scripts stay undocumented as dev-facing
     claim once after push.
-37. Consider `MissingTables()` info on `Schema` as the non-breaking half of
+35. Consider `MissingTables()` info on `Schema` as the non-breaking half of
     T15.
-~~38. Add example_test.go coverage only if v0.4.0 adds public API (T15~~ done — example_test.go and example_schema_test.go carry 9 examples incl. the v0.4.0 summary fields
+    ~~38. Add example_test.go coverage only if v0.4.0 adds public API (T15~~ done — example_test.go and example_schema_test.go carry 9 examples incl. the v0.4.0 summary fields
     outcome decides).
-39. Sweep `.golangci.yml` exclusions for ones made obsolete by today's
+36. Sweep `.golangci.yml` exclusions for ones made obsolete by today's
     changes (e.g. if genschema paths need censusprobe-style carve-outs —
     currently not, but re-check after any new script).
-40. Bench: add a BenchmarkStats to the trend (read path changed twice
+37. Bench: add a BenchmarkStats to the trend (read path changed twice
     since baseline; not in baseline at all).
 
 **External / waiting:**

@@ -1,5 +1,9 @@
 # Filing campaign plan — 2026-09-08
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 Comprehensive plan for the upstream/ecosystem filing campaign. Every task
 ≤12 min. Execution order = dependency order; table in the session report
 is sorted by importance. All external filings require explicit user
@@ -94,14 +98,15 @@ cli-continues) get nothing to consume — at most a courtesy link to the
 ecosystem review where on-topic.
 
 ~~- [ ] **G1** openusage Issue/Discussion: consider go-crush-data for the~~ routed to TODO_LIST External T35 row (G1 unblocked, needs user go-ahead)
-      crush provider. Selling points: schema-drift probing (their #1
-      silent-breakage risk), correct registry resolution incl.
-      CRUSH_GLOBAL_DATA, and a pure-Go driver story (modernc — dropping
-      their cgo/mattn build dependency entirely). 12m
+crush provider. Selling points: schema-drift probing (their #1
+silent-breakage risk), correct registry resolution incl.
+CRUSH_GLOBAL_DATA, and a pure-Go driver story (modernc — dropping
+their cgo/mattn build dependency entirely). 12m
 ~~- [ ] **G2** mnemo Issue: same suggestion; they already use modernc, so~~ routed to TODO_LIST External T35 row (G2 blocked on mnemo#22 merge)
-      adoption costs zero driver change; replaces their hardcoded
-      columns + ~/.crush/crush.db path with probed, registry-driven
-      reads. 12m
+adoption costs zero driver change; replaces their hardcoded
+columns + ~/.crush/crush.db path with probed, registry-driven
+reads. 12m
+
 - [x] **G3** crunch + crush-tmux: lightweight suggestion Issues
       (crunch gains registry discovery instead of filesystem walks;
       crush-tmux marginal — send only if a natural thread exists). 12m

@@ -400,11 +400,11 @@ ownership are implied._
 22. Add an end-to-end smoke that runs `go-crush-data`'s full gate
     after every crush-daily SDK bump, in CI on crush-daily. M —
     `.github/workflows/`. ← cross-repo
-~~23. Add a `CHANGELOG.md` cross-link convention: "crush-daily v0.x.y~~ **Won't implement — the CHANGELOG policy forbids cross-project entries; adoption PRs link the library version themselves.**
+    ~~23. Add a `CHANGELOG.md` cross-link convention: "crush-daily v0.x.y~~ **Won't implement — the CHANGELOG policy forbids cross-project entries; adoption PRs link the library version themselves.**
     adopts SDK vN.M.K — see [PR](...) for the migration". 15m —
     both repos. **Won't implement — single consumer; convention
     overhead exceeds value**
-24. Document the "first SDK consumer adoption" workflow in
+23. Document the "first SDK consumer adoption" workflow in
     `go-release` skill: bump → flake update → vendorHash re-derive →
     consumer adoption → CHANGELOG.md cross-link → real-data test.
     30m — `~/.config/crush/skills/go-release/`. **Won't implement —

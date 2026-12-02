@@ -1,21 +1,25 @@
 # Status report: upstream filing campaign — execution + brutal self-review
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 Point-in-time snapshot, 2026-09-08 15:33 CEST. Covers this session's execution
-of `docs/status/2026-09-08_filing-campaign-plan.md` (A1–G3) plus honest
+of `docs/status/archived/2026-09-08_filing-campaign-plan.md` (A1–G3) plus honest
 reflection on how it went. Working tree clean (auto-daemon committed
 everything); both fix PRs still OPEN; no upstream responses yet.
 
 External links posted this session:
 
-| Filing                                                                                           | State 2026-09-08 15:33        |
-| ------------------------------------------------------------------------------------------------ | ----------------------------- |
-| ~~[openusage#357](https://github.com/janekbaraniewski/openusage/pull/357)~~ done — openusage#357 MERGED (scripts/check-upstream-status.sh, 2026-12-01) | ~~OPEN, 0 reviews~~ |
-| [mnemo#22](https://github.com/Pilan-AI/mnemo/pull/22) **→ routed to TODO_LIST External T35 row (mnemo#22 still open)** | OPEN, 0 comments |
-| [crush discussion #3740](https://github.com/charmbracelet/crush/discussions/3740) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | LIVE, 0 comments, 0 reactions |
-| [crush#3576 comment](https://github.com/charmbracelet/crush/pull/3576#issuecomment-5580207131) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | posted |
-| [crush#3580 comment](https://github.com/charmbracelet/crush/issues/3580#issuecomment-5580210380) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | posted |
-| [deja-vu#2949 comment](https://github.com/vshulcz/deja-vu/issues/2949#issuecomment-5580229987) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | posted |
-| [crunch#22](https://github.com/taigrr/crunch/issues/22) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | OPEN, filed |
+| Filing                                                                                                                                                                                   | State 2026-09-08 15:33        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| ~~[openusage#357](https://github.com/janekbaraniewski/openusage/pull/357)~~ done — openusage#357 MERGED (scripts/check-upstream-status.sh, 2026-12-01)                                   | ~~OPEN, 0 reviews~~           |
+| [mnemo#22](https://github.com/Pilan-AI/mnemo/pull/22) **→ routed to TODO_LIST External T35 row (mnemo#22 still open)**                                                                   | OPEN, 0 comments              |
+| [crush discussion #3740](https://github.com/charmbracelet/crush/discussions/3740) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)**                | LIVE, 0 comments, 0 reactions |
+| [crush#3576 comment](https://github.com/charmbracelet/crush/pull/3576#issuecomment-5580207131) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)**   | posted                        |
+| [crush#3580 comment](https://github.com/charmbracelet/crush/issues/3580#issuecomment-5580210380) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)** | posted                        |
+| [deja-vu#2949 comment](https://github.com/vshulcz/deja-vu/issues/2949#issuecomment-5580229987) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)**   | posted                        |
+| [crunch#22](https://github.com/taigrr/crunch/issues/22) **→ routed to TODO_LIST External T35 row (thread tracked in docs/upstream-filings.md)**                                          | OPEN, filed                   |
 
 ## a) FULLY DONE
 
@@ -206,17 +210,17 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
     `scripts/`/`cmd/` (build-breaker prevention).
 19. Add CHANGELOG entry (or explicit convention note) recording the external
     filings, so T9/T20's deletion from TODO_LIST has a trace.
-~~20. Generalize censusprobe's hardcoded `/home/lars/...` registry path to an~~ done — scripts/censusprobe/main.go:38 reads CENSUSPROBE_REGISTRY and defaults to GlobalDataDir(); AGENTS.md names it scratch tooling
+    ~~20. Generalize censusprobe's hardcoded `/home/lars/...` registry path to an~~ done — scripts/censusprobe/main.go:38 reads CENSUSPROBE_REGISTRY and defaults to GlobalDataDir(); AGENTS.md names it scratch tooling
     env var (public-repo polish), or move it to the private consumer repo.
-21. Leave a header comment in `scripts/censusprobe/main.go` marking it the
+20. Leave a header comment in `scripts/censusprobe/main.go` marking it the
     canonical location, so the concurrent session stops writing to root.
-22. Distill the filing-campaign playbook (fork→fix→PR→receipts→Discussion→
+21. Distill the filing-campaign playbook (fork→fix→PR→receipts→Discussion→
     adoption, with the verify-before-filing gates) into a reusable doc.
-23. Add "re-verify every cross-referenced claim in the final body
+22. Add "re-verify every cross-referenced claim in the final body
     immediately before posting" to the campaign plan template.
-24. Verify mnemo's CI matrix runs Windows (my test sets USERPROFILE —
+23. Verify mnemo's CI matrix runs Windows (my test sets USERPROFILE —
     untested on their runner until their CI executes).
-~~25. Watch openusage's CI on #357 (cgo build on their matrix; my local build~~ done — openusage#357 MERGED (scripts/check-upstream-status.sh, 2026-12-01)
+    ~~25. Watch openusage's CI on #357 (cgo build on their matrix; my local build~~ done — openusage#357 MERGED (scripts/check-upstream-status.sh, 2026-12-01)
     is not their CI).
 
 **Existing TODO_LIST debt (cite IDs; unchanged by this session):**
@@ -233,24 +237,24 @@ ROADMAP fuel and need docs-health HARVEST routing — not commitments._
     API break).
 33. T16 Stats parity real-data cross-check vs crush-daily collector.
 34. T17 GitHub Action: issue on new crush stable release.
-~~35. T18 verification-session fuzz cadence (`DecodeParts`/`DecodeTodos`).~~ done — fuzz_test.go has FuzzDecodeParts/FuzzDecodeTodos; nightly fuzz.yml green (latest 2026-12-01 success)
-~~36. T19 cite `projects.Register()` sort in the dedupe doc comment.~~ done — discover.go:247 cites projects.Register() sort
-~~37. T21 investigate the `crush.db?_loc=auto` stray file (trash once~~ done — trashed 2026-09-08; documented in docs/dev/storage-facts.md (data-dir quirk)
+    ~~35. T18 verification-session fuzz cadence (`DecodeParts`/`DecodeTodos`).~~ done — fuzz_test.go has FuzzDecodeParts/FuzzDecodeTodos; nightly fuzz.yml green (latest 2026-12-01 success)
+    ~~36. T19 cite `projects.Register()` sort in the dedupe doc comment.~~ done — discover.go:247 cites projects.Register() sort
+    ~~37. T21 investigate the `crush.db?_loc=auto` stray file (trash once~~ done — trashed 2026-09-08; documented in docs/dev/storage-facts.md (data-dir quirk)
     understood).
-38. T23 `nix flake check --all-systems` in CI (aarch64/darwin uncovered).
-39. T24 benchmarks: `BenchmarkIterMessages` + regenerate baseline.
-40. T25 pin registry `last_accessed` UTC round-trip test.
-41. T27 registry parse tolerates unknown top-level keys test.
-42. T28 decide + pin summary-message day-filter semantics.
-43. T29 shellcheck in devShell over `scripts/`.
-~~44. T30 restore-or-accept the ~15 compressed annotation bodies in archived~~ **Won't implement — archived annotation bodies are closed history; compressed or not, no reader decision depends on them.**
+35. T23 `nix flake check --all-systems` in CI (aarch64/darwin uncovered).
+36. T24 benchmarks: `BenchmarkIterMessages` + regenerate baseline.
+37. T25 pin registry `last_accessed` UTC round-trip test.
+38. T27 registry parse tolerates unknown top-level keys test.
+39. T28 decide + pin summary-message day-filter semantics.
+40. T29 shellcheck in devShell over `scripts/`.
+    ~~44. T30 restore-or-accept the ~15 compressed annotation bodies in archived~~ **Won't implement — archived annotation bodies are closed history; compressed or not, no reader decision depends on them.**
     reports.
-~~45. T31 archived→archived reference sweep.~~ done — sweep 2026-12-01: the only docs/status/2026- or docs/planning/2026- reference inside docs/status/archived/ is this row itself
-46. T32 `-cover` in docs-health gate; refresh stale FEATURES coverage.
-47. T33 docs-health cadence rule into AGENTS.md.
-48. T1 Renovate app install (T7 depends on it).
-~~49. T34 observe first scheduled upstream-drift run (2026-09-14).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
-50. G-endgame prep: if #3740's merge-into-crush offer gets traction, have
+    ~~45. T31 archived→archived reference sweep.~~ done — sweep 2026-12-01: the only docs/status/2026- or docs/planning/2026- reference inside docs/status/archived/ is this row itself
+41. T32 `-cover` in docs-health gate; refresh stale FEATURES coverage.
+42. T33 docs-health cadence rule into AGENTS.md.
+43. T1 Renovate app install (T7 depends on it).
+    ~~49. T34 observe first scheduled upstream-drift run (2026-09-14).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
+44. G-endgame prep: if #3740's merge-into-crush offer gets traction, have
     the transfer checklist ready (module path, CI, census fixtures) — but
     only if the maintainer bites.
 

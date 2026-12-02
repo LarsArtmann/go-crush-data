@@ -1,5 +1,9 @@
 # Status — `MessagesSince` incremental API, agent-trace follow-up, gate repairs (self-review)
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 **2026-11-05 06:44 CET** · session scope: read stump-wtf/agent-trace#22
 (comment `5406510899`) → design + ship the incremental read API the thread
 named as the adoption precondition → repair two pre-existing red gates the
@@ -293,15 +297,15 @@ messages.go:90 / types.go:80 on the current tree.
 35. Keep `verify-all.sh` the single green baseline after any interleaved
     foreign change (standing rule; it caught nothing this time but the
     tree moved 3 weeks' worth).
-~~36. Consider folding `sweepIncremental` into the registry census output~~ **Won't implement — two tripwires with different budgets; merging them couples a 45m registry run to the per-DB census.**
+    ~~36. Consider folding `sweepIncremental` into the registry census output~~ **Won't implement — two tripwires with different budgets; merging them couples a 45m registry run to the per-DB census.**
     (one pass, both tripwires). 45m.
-~~37. Windows CI: confirm the new tests on the windows leg (no POSIX~~ done — windows and macos legs green on origin (ci.yml run 2026-12-01 09:55 UTC success); the legs moved to cross-platform.yml in 0.7.0
+    ~~37. Windows CI: confirm the new tests on the windows leg (no POSIX~~ done — windows and macos legs green on origin (ci.yml run 2026-12-01 09:55 UTC success); the legs moved to cross-platform.yml in 0.7.0
     assumptions were made; verify once). 5m review.
-38. go.mod floor ↔ flake pin: the documented coupling worked; consider a
+36. go.mod floor ↔ flake pin: the documented coupling worked; consider a
     one-line pre-push reminder in RELEASING.md. 10m.
-39. Add the incremental API to `FEATURES.md`'s evidence for the recipe row
+37. Add the incremental API to `FEATURES.md`'s evidence for the recipe row
     (registry-watching recipe now references it). 5m.
-40. Session-start ritual into AGENTS.md: run `date`, reconcile with env
+38. Session-start ritual into AGENTS.md: run `date`, reconcile with env
     header (process note). 5m.
 
 **Exploration (only with a consumer):**
@@ -316,13 +320,13 @@ messages.go:90 / types.go:80 on the current tree.
     output, `genschema`).
 46. Keep `MessageRowID` out of `Session` (no session-level watermark
     field) unless a tailer asks — recorded anti-YAGNI note. 5m doc check.
-~~47. Evaluate `errors.AsType` migration candidates per go-error-~~ done — no errors.As call exists in the library (rg errors.As *.go, 2026-12-01); nothing to migrate
+    ~~47. Evaluate `errors.AsType` migration candidates per go-error-~~ done — no errors.As call exists in the library (rg errors.As *.go, 2026-12-01); nothing to migrate
     modernization (quick erraudit pass on new code). 15m.
-48. Coverage: keep ≥85% gate; current 91.4% local — re-measure after the
+47. Coverage: keep ≥85% gate; current 91.4% local — re-measure after the
     next feature, not before. (standing)
-49. Retire/annotate status reports older than the last two releases per
+48. Retire/annotate status reports older than the last two releases per
     docs-health ANNOTATE mode. 30m.
-50. File the "date/`T36` ritual" lessons to
+49. File the "date/`T36` ritual" lessons to
     `references/lessons.md` in crush-config if they generalize (commit
     there, not in-session writes). 20m.
 

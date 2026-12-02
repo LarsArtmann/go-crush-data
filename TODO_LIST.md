@@ -17,7 +17,7 @@ renumbered, and deleting an item retires its ID for good.
       tag), run the full gate incl. actionlint and the real-DB smoke sweep
       locally first, then tag. CHANGELOG `[0.7.0] - 2026-12-01` is ready;
       the flake-update permissions rewrite (commits to master now) rides
-      along. Source: docs/status/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md (repo state 2026-12-01).
+      along. Source: docs/status/archived/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md (repo state 2026-12-01).
 - [ ] **T48** Post-`v0.7.0` docs-health pass (T33 cadence): TODO_LIST ↔
       FEATURES ↔ CHANGELOG ↔ reality sync (incl. the coverage number for
       FEATURES via `go test -cover`), annotate + archive the release-session
@@ -50,7 +50,7 @@ renumbered, and deleting an item retires its ID for good.
 - [ ] **T54** release.yml: add a pkg.go.dev-fetch + proxy `@latest` version
       assertion step (verify pkg.go.dev renders the new version before the
       release is announced). Source: docs/status/archived/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 4.
-- [ ] **T55** Encode the release sequence as `scripts/release.sh`, ending
+- [ ] **T55** Encode the release sequence as a release script under `scripts/`, ending
       with the docs-health reminder (RELEASING.md is the prose; the script
       is the enforcement). Source: docs/status/archived/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 6.
 - [ ] **T56** Godoc examples (cheap godoc polish for the probe + streaming
@@ -90,7 +90,7 @@ renumbered, and deleting an item retires its ID for good.
       `sub_agent_report` part; the per-DB census on 2026-12-01 already
       confirmed the nine-discriminator set, so this is the all-registry
       confirmation. 45m — `realdata_test.go` `TestPartDiscriminatorsCensusRegistry`.
-      Source: docs/status/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 25.
+      Source: docs/status/archived/2026-11-05_06-44_messages-since-incremental-api-and-gate-repairs-status-self-review.md §f 25.
 - [ ] **T63** README fixes: bump "Requires Go 1.26" to the go.mod floor 1.27;
       add the honest version-support claim (initial schema through the drift
       pin, probe-gated degradation); re-audit the schema-claims annotations
@@ -128,11 +128,11 @@ renumbered, and deleting an item retires its ID for good.
 ## External (waiting on GitHub UI, schedules, or upstream)
 
 - [ ] **T78** Watch the ubuntu-26 runner migration
-      (actions/runner-images#14748): `ci.yml` and `cross-platform.yml` use
+      (actions/runner-images#14748): `.github/workflows/ci.yml` and `.github/workflows/cross-platform.yml` use
       the moving `ubuntu-latest` / `windows-latest` / `macos-latest` labels;
       pin or adapt when the default image changes (Go 1.27 + sqlite are
       pure Go, so the expected blast radius is small). Re-check on the next
-      red ubuntu leg. Source: docs/status/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md §f 14.
+      red ubuntu leg. Source: docs/status/archived/2026-11-05_01-48_upstream-v0.99.0-verification-and-read-api-status.md §f 14.
 
 - [ ] **T1** Install/enable the Renovate app (config validates; inert until
       the GitHub App is installed). The nix manager stays disabled
@@ -153,7 +153,7 @@ renumbered, and deleting an item retires its ID for good.
 - [ ] **T79** Mindwalk: push the `sdk/go-crush-data` branch and open the
       upstream PR adopting this library in the adapter/crush fork (needs a
       user go-ahead before posting). 15m — `docs/upstream-filings.md`.
-      Source: docs/status/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 7.
+      Source: docs/status/archived/2026-09-08_18-53_v040-release-session-status-and-self-review.md §f 7.
 - [ ] **T36** Re-open stump-wtf/agent-trace#22 now that its stated
       precondition is met: an incremental read
       (`MessagesSince`/`IterMessagesSince`/`LastMessageRowID`/`MessageRowID`,
@@ -170,7 +170,7 @@ renumbered, and deleting an item retires its ID for good.
 
 - (repo: crush-daily) HTML report: Domain-style prose paragraph summarising
   the day's pending todos. Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 12.
-- (repo: crush-daily) add `scripts/real-data-collect-test.sh` (its e/4).
+- (repo: crush-daily) add a real-data collect test script under its scripts/ dir (its e/4).
   Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 17.
 - (repo: crush-daily) make the report's TodoStats panel sortable (completed
   vs pending vs in-progress order; report.templ).

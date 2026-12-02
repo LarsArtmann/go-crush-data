@@ -1,5 +1,9 @@
 # Status Report — Resume Session: Origin-Red Triage, T15 + Summary Fields Shipped, 2026-09-08 17:43
 
+> **Live remainder:** archived 2026-12-01 (docs-health pass). Every item carries an
+> inline verdict; the open ones are routed to `TODO_LIST.md` (Medium, Low, External)
+> and `ROADMAP.md`.
+
 **Session mandate:** the standing "READ, UNDERSTAND, RESEARCH, REFLECT … keep
 going until everything works" directive, re-issued after the 17:05 report
 ended waiting on three user calls. Under the prior session's precedent the
@@ -228,52 +232,52 @@ fixed mid-gate (see a/2).
 2. **User: approve v0.4.0** once origin is green — `[Unreleased]` grew by
    two API additions since the "release-ready" claim; re-read it as release
    notes before tagging (f/33 carried).
-~~3. Dispatch `release-watch.yml` after push; observe issue-or-noop.~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
-4. Re-run benchmarks post-column-additions; refresh baseline only if the
+   ~~3. Dispatch `release-watch.yml` after push; observe issue-or-noop.~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
+3. Re-run benchmarks post-column-additions; refresh baseline only if the
    trend tolerance would flag it (otherwise record the expected-noise note).
-~~5. Watch tomorrow's 04:23 release-watch cron + confirm flake-update's new~~ done — release-watch green daily and flake-update fired on 2026-10-01 and 2026-11-01 slots (gh run list); the 2026-12-01 PR-creation failure is fixed by committing to master directly (CHANGELOG 0.7.0)
+   ~~5. Watch tomorrow's 04:23 release-watch cron + confirm flake-update's new~~ done — release-watch green daily and flake-update fired on 2026-10-01 and 2026-11-01 slots (gh run list); the 2026-12-01 PR-creation failure is fixed by committing to master directly (CHANGELOG 0.7.0)
    04:41 slot fires cleanly on Oct 1.
-~~6. T34: observe first scheduled upstream-drift run (Mon 2026-09-14).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
-7. T35 daily passes; run Phase G (adoption suggestions) when openusage#357
+   ~~6. T34: observe first scheduled upstream-drift run (Mon 2026-09-14).~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
+4. T35 daily passes; run Phase G (adoption suggestions) when openusage#357
    and mnemo#22 merge.
-~~8. File the crush-daily DSN issue (stray 0-byte files; needs `file:` prefix).~~ done — crush-daily opens with the file: prefix now (crush-daily internal/collector/collector_test.go:215, checked 2026-12-01)
-9. File the mindwalk FD-hygiene note (~250 held crush.db FDs stall
+   ~~8. File the crush-daily DSN issue (stray 0-byte files; needs `file:` prefix).~~ done — crush-daily opens with the file: prefix now (crush-daily internal/collector/collector_test.go:215, checked 2026-12-01)
+5. File the mindwalk FD-hygiene note (~250 held crush.db FDs stall
    `_txlock=immediate` readers).
-10. Add "resume → `nix flake check` first" to AGENTS tooling gotchas (e/1).
-~~11. Add the no-arg guard blind-spot note to AGENTS (e/6).~~ done — docs/dev/tooling-gotchas.md (vendor-hash entry) documents the no-argument blind spot, 2026-12-01
-12. Encode "root-cause prose after proof" as an AGENTS process rule (e/2).
-13. Adopt T39's pre-write checkpoint convention (e/3) — third time listed;
-    make it stick.
-14. Review the concurrent session's `scripts/verify-all.sh` (T46) and wire
-    or retire.
-15. Review `scripts/check-root-package-main.sh` (carried f/23).
-~~16. T36: flake.nix lint wrapper `"$@"` passthrough.~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...)
-17. T37: drift-script negative-path self-test fixture.
-18. T6: mine nightly fuzz artifacts for corpus seeds.
-19. T1/T7: Renovate app install → action SHA pinning.
-20. P14: mindwalk `sdk/go-crush-data` PR (user go-ahead).
-21. Consider `ExampleSchema_MissingCapabilities` (cheap godoc polish).
-22. Consider a 2-line summary-skip demo inside `ExampleDB_Messages`
+6. Add "resume → `nix flake check` first" to AGENTS tooling gotchas (e/1).
+   ~~11. Add the no-arg guard blind-spot note to AGENTS (e/6).~~ done — docs/dev/tooling-gotchas.md (vendor-hash entry) documents the no-argument blind spot, 2026-12-01
+7. Encode "root-cause prose after proof" as an AGENTS process rule (e/2).
+8. Adopt T39's pre-write checkpoint convention (e/3) — third time listed;
+   make it stick.
+9. Review the concurrent session's `scripts/verify-all.sh` (T46) and wire
+   or retire.
+10. Review `scripts/check-root-package-main.sh` (carried f/23).
+    ~~16. T36: flake.nix lint wrapper `"$@"` passthrough.~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...)
+11. T37: drift-script negative-path self-test fixture.
+12. T6: mine nightly fuzz artifacts for corpus seeds.
+13. T1/T7: Renovate app install → action SHA pinning.
+14. P14: mindwalk `sdk/go-crush-data` PR (user go-ahead).
+15. Consider `ExampleSchema_MissingCapabilities` (cheap godoc polish).
+16. Consider a 2-line summary-skip demo inside `ExampleDB_Messages`
     (shows IsSummaryMessage's purpose without new surface).
-23. Real-data integrity tripwire candidate: every non-empty
+17. Real-data integrity tripwire candidate: every non-empty
     `Session.SummaryMessageID` points at an existing flagged message in the
     same session — pin as an env-gated test if summary data recurs.
-~~24. CHANGELOG policy sentence for verification tooling (carried f/10).~~ **Won't implement — the CHANGELOG policy stays consumer-observable-only; verification tooling is repo-internal.**
-25. ROADMAP prune of superseded entries at the next docs-health pass
+    ~~24. CHANGELOG policy sentence for verification tooling (carried f/10).~~ **Won't implement — the CHANGELOG policy stays consumer-observable-only; verification tooling is repo-internal.**
+18. ROADMAP prune of superseded entries at the next docs-health pass
     (carried f/29); archive the 15:31 + 17:05 + this report per cadence.
-26. `docs/ecosystem-implementation-review.md`: add the 5.2M-entry census
+19. `docs/ecosystem-implementation-review.md`: add the 5.2M-entry census
     receipts (carried f/31).
-~~27. censusprobe: one execution run to validate the `GlobalDataDir` default~~ done — scripts/censusprobe/main.go:38-40 defaults the registry path to crushdata.GlobalDataDir() + RegistryName
+    ~~27. censusprobe: one execution run to validate the `GlobalDataDir` default~~ done — scripts/censusprobe/main.go:38-40 defaults the registry path to crushdata.GlobalDataDir() + RegistryName
     (carried e/7 from 17:05 — still never executed).
-28. Decide 30s vs 60s census per-DB timeout with the wall-time arithmetic
+20. Decide 30s vs 60s census per-DB timeout with the wall-time arithmetic
     written down (carried d/6).
-~~29. Optional overnight `CRUSH_DATA_CENSUS_FULL=1` histogram pin (carried).~~ **Won't implement — optional; the per-DB census already pins the nine-discriminator set on 2026-12-01 and the whole-registry rerun is TODO_LIST T77.**
-30. Post-v0.4.0: tell crush-daily/mindwalk the summary fields exist
+    ~~29. Optional overnight `CRUSH_DATA_CENSUS_FULL=1` histogram pin (carried).~~ **Won't implement — optional; the per-DB census already pins the nine-discriminator set on 2026-12-01 and the whole-registry rerun is TODO_LIST T77.**
+21. Post-v0.4.0: tell crush-daily/mindwalk the summary fields exist
     (consumer adoption, not library work).
-31. Upstream watch: crush#3581 (zstd parts) would change the envelope —
+22. Upstream watch: crush#3581 (zstd parts) would change the envelope —
     confirm the release-watch cadence issue template includes a
     census-tripwire step; extend it if not.
-32. Revisit `nix run .#lint` version pinning to the go.mod tool (carried
+23. Revisit `nix run .#lint` version pinning to the go.mod tool (carried
     f/30) — two binaries agreed this session only by luck of timing.
 
 ---
