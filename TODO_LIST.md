@@ -15,7 +15,8 @@ renumbered, and deleting an item retires its ID for good.
       both workflows green on origin per RELEASING.md precondition 4 (the
       v0.2.0 precedent: tagged before the legs finished = permanently red
       tag), run the full gate incl. actionlint and the real-DB smoke sweep
-      locally first, then tag. CHANGELOG `[0.7.0] - 2026-12-01` is ready;
+      locally first (five `docs-gates` verdicts + `check-rows` on the moved
+      files, re-run after `buildflow format`), then tag. CHANGELOG `[0.7.0] - 2026-12-01` is ready;
       the flake-update permissions rewrite (commits to master now) rides
       along. Source: docs/status/archived/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md (repo state 2026-12-01).
 - [ ] **T48** Post-`v0.7.0` docs-health pass (T33 cadence): TODO_LIST ↔
@@ -182,8 +183,10 @@ renumbered, and deleting an item retires its ID for good.
   the day's pending todos. Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 12.
 - (repo: crush-daily) add a real-data collect test script,
   scripts/real-data-collect-test.sh, under its scripts/ dir (crush-daily
-  backlog item; its e/4).
-  Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 17.
+  backlog item; its e/4). The same script is the real-data cross-check of
+  our Stats numbers vs the crush-daily collector on the same DB (consumer
+  contract).
+  Sources: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 17, docs/status/archived/2026-09-07_21-59_upstream-v0.92.0-storage-verification.md §f 20.
 - (repo: crush-daily) make the report's TodoStats panel sortable (completed
   vs pending vs in-progress order; report.templ).
   Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 18.
