@@ -237,7 +237,6 @@ func sweepRealSession(t *testing.T, db *DB, session Session, totals *sweepTotals
 // order, through both the slice and the iterator API. A live Crush writer can
 // append rows between the two reads, so the comparison is a prefix check with
 // lower bounds — never equality.
-
 func sweepIncremental(t *testing.T, db *DB, session Session, rows []Message) {
 	t.Helper()
 
