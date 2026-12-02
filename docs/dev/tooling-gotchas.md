@@ -120,6 +120,12 @@ lint gate, the test fixtures, or git history.
   want the full SHA; a short SHA silently yields zero runs (the 2026-08-16
   `gh run watch` 404 from an empty short-SHA query). Pass the full
   40-character SHA or filter client-side.
+- **The auto-detected real-data dir is usually the LIVE one** (the session
+  running the test writes to it): `TestAllAPIOnRealDatabase` once saw
+  `IterMessages` stream one part more than `Messages` for the same message
+  count (2026-12-01). The pair is now re-read up to three times and only a
+  persistent disagreement fails (`messagesAgreeAcrossShapes`); a count
+  mismatch that appears once on a live DB is a writer race, not a bug.
 - **Regenerate bench baselines only on an exclusive tree**: an interleaved
   foreign change (daemon commit, concurrent session) between the
   `-count=6` run and the `tee` poisons the trend's baseline. Let
