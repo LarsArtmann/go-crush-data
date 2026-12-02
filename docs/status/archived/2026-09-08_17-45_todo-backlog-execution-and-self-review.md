@@ -205,8 +205,8 @@ refresh (golangci v2.13.2, vendorHash), benchmark baseline regen + CHANGELOG.
    jobs incl. release-notice no-op path.
 3. Decide T15 (`MissingCapabilities()` vs `MissingColumns()` — being
    triaged in the concurrent session's report; do not double-decide).
-4. Cut **v0.4.0** once [Unreleased] settles + green origin (needs approval).
-5. Draft v0.4.0 release notes from [Unreleased] sections.
+   ~~4. Cut **v0.4.0** once [Unreleased] settles + green origin (needs approval).~~ done — tag v0.4.0 exists; CHANGELOG `[0.4.0] - 2026-09-08`
+4. Draft v0.4.0 release notes from [Unreleased] sections.
 
 **Upstream / campaign:**
 
@@ -244,16 +244,16 @@ refresh (golangci v2.13.2, vendorHash), benchmark baseline regen + CHANGELOG.
 23. Add `scripts/verify-all.sh` to CONTRIBUTING.md's verification story.
 24. Verify the concurrent session recorded the T23 (--all-systems) decision
     in CHANGELOG; add a one-liner if absent.
-25. Run the docs-health pass per the new T33 cadence (this session touched
+    ~~25. Run the docs-health pass per the new T33 cadence (this session touched~~ done (docs-health pass 2026-12-02)
     23+ items): TODO ↔ FEATURES ↔ CHANGELOG ↔ reality cross-check.
-26. Re-measure coverage (`go test -cover ./...`) — new tests moved it.
-27. Annotate the 15-31/15-33 status reports whose numbered items are now
+25. Re-measure coverage (`go test -cover ./...`) — new tests moved it.
+26. Annotate the 15-31/15-33 status reports whose numbered items are now
     done (docs-health ANNOTATE mode).
-28. Update `docs/benchmarks/` citation if bench.yml assumptions changed
+27. Update `docs/benchmarks/` citation if bench.yml assumptions changed
     with the new baseline.
-29. Investigate root `reports/` dir and the stray `result` entry (noticed
+28. Investigate root `reports/` dir and the stray `result` entry (noticed
     at session start; never looked inside).
-30. ROADMAP.md: check whether the ecosystem plan references need a
+29. ROADMAP.md: check whether the ecosystem plan references need a
     post-campaign refresh (G3 done, #3576 merged).
 
 **Small polish:**

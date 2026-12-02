@@ -267,101 +267,101 @@ active throughout and co-completed parts of the plan (attributed below).
    ~~3. **Dispatch release-watch.yml** after push; observe issue-or-noop~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
 3. **Cut v0.4.0** once origin green + decisions landed (Parked item;
    needs tag approval; CHANGELOG `[Unreleased]` is release-ready)
-4. Docs-health pass after this 50+-item session (T33 rule's first
+   ~~4. Docs-health pass after this 50+-item session (T33 rule's first~~ done (docs-health pass 2026-12-02)
    enforcement — mostly done inline, verify FEATURES/TODO/CHANGELOG
    coherence)
-5. T35 daily: run `scripts/check-upstream-status.sh` (crush#3576
+4. T35 daily: run `scripts/check-upstream-status.sh` (crush#3576
    already MERGED — Phase G1/G2 still gated on fix-PR merges)
    ~~7. T34: observe first scheduled upstream-drift run (Mon 2026-09-14~~ done — the weekly upstream-drift job has run green every Monday since 2026-09-14 (latest 2026-11-30 success, gh run list --workflow upstream-drift.yml)
    03:47 UTC)
-6. Verify CI green on origin after push (both matrices + bench trend
+5. Verify CI green on origin after push (both matrices + bench trend
    re-baseline against the new committed baseline)
    ~~9. bench.yml: confirm the trend job handles the regenerated baseline~~ done — bench.yml runs green daily on the regenerated baseline (latest 2026-12-01 success, gh run list --workflow bench.yml)
    (first post-push run compares new-vs-new — expect ~0% deltas)
-7. CHANGELOG policy sentence: verification tooling counts as
+6. CHANGELOG policy sentence: verification tooling counts as
    releasable when it ships an env-gated surface (CRUSH_DATA_* vars)
-8. T15 (if approved): `MissingCapabilities()` as pure addition +
+7. T15 (if approved): `MissingCapabilities()` as pure addition +
    probe-list test extension
-9. Summary fields (if approved): probes + Schema fields + scans +
+8. Summary fields (if approved): probes + Schema fields + scans +
    guard-list updates + godoc
    ~~13. censusprobe: one execution run to validate the GlobalDataDir~~ done — scripts/censusprobe/main.go:38-40 defaults the registry path to crushdata.GlobalDataDir() + RegistryName
    default (e/7)
-10. Consider 30s per-DB census timeout with the wall-time arithmetic
-    recorded (d/6) — or keep 60s and document why
-11. Registry census dry-run cost estimate for CI: probably never (28 min
+9. Consider 30s per-DB census timeout with the wall-time arithmetic
+   recorded (d/6) — or keep 60s and document why
+10. Registry census dry-run cost estimate for CI: probably never (28 min
     machine-local), but write that verdict next to the test
-12. Optional overnight `CRUSH_DATA_CENSUS_FULL=1` registry pass to pin
+11. Optional overnight `CRUSH_DATA_CENSUS_FULL=1` registry pass to pin
     the all-time histogram (todos-census precedent; c/3)
     ~~17. file crush-daily issue/TODO: legacy_snapshot_test DSN needs~~ done — crush-daily opens with the file: prefix now (crush-daily internal/collector/collector_test.go:215, checked 2026-12-01)
     `file:` prefix (stray-file class bug, e/6)
-13. mindwalk repo TODO: investigate holding ~250 crush.db FDs + stalling
+12. mindwalk repo TODO: investigate holding ~250 crush.db FDs + stalling
     concurrent `_txlock=immediate` readers (session FD hygiene)
     ~~19. T36 flake.nix lint wrapper `"$@"` passthrough (still open)~~ done — flake.nix lint app passes "$@" through (exec golangci-lint run "$@" ./...)
-14. T37 drift-script negative-path self-test fixture (still open)
-15. T39 AGENTS process-rule batch: concurrent-session convention +
+13. T37 drift-script negative-path self-test fixture (still open)
+14. T39 AGENTS process-rule batch: concurrent-session convention +
     external-filing checklist (e/3 adopts half of it now)
-16. T46 `verify-all` entry point (concurrent session authored
+15. T46 `verify-all` entry point (concurrent session authored
     `scripts/verify-all.sh` — review, wire into AGENTS, retire)
-17. Review the concurrent session's other new script
+16. Review the concurrent session's other new script
     (`check-root-package-main.sh`) for the same
-18. T40-adjacent: decide whether censusprobe stays in-repo long-term or
+17. T40-adjacent: decide whether censusprobe stays in-repo long-term or
     moves to a gist/scratch repo (public-repo credibility question)
-19. Add `TestPartDiscriminatorsCensusShape` to the standard real-data
+18. Add `TestPartDiscriminatorsCensusShape` to the standard real-data
     rule line in AGENTS (currently only the API-sweep pair is named)
-20. LSP stale-diagnostic discipline: the discover_test.go nolintlint
+19. LSP stale-diagnostic discipline: the discover_test.go nolintlint
     warning persisted all session after the fix; note in AGENTS
     tooling gotchas that the CLI lint run is authoritative (already
     implied, make it explicit)
-21. Consider pinning `image_url` absence: the census found zero in 5.2M
+20. Consider pinning `image_url` absence: the census found zero in 5.2M
     recent entries — if upstream ever writes them locally, the histogram
     will show it; no action needed, but the observation is now recorded
     in AGENTS
     ~~28. The 15:31 report's f/45 (overnight census) — superseded by f/16~~ **Won't implement — superseded in-report by the optional overnight census item; the whole-registry rerun is TODO_LIST T77.**
     here if pursued
-22. ROADMAP: prune decided entries (T28-inclusive now pinned; summary
+21. ROADMAP: prune decided entries (T28-inclusive now pinned; summary
     question still open) on the next docs-health pass
-23. Investigate whether `nix run .#lint` should also pin its version to
+22. Investigate whether `nix run .#lint` should also pin its version to
     the go.mod tool (single source of lint truth) — the nixpkgs binary
     floats with nixpkgs
-24. `docs/ecosystem-implementation-review.md`: add census receipts (5.2M
+23. `docs/ecosystem-implementation-review.md`: add census receipts (5.2M
     entries, 0 malformed) to the parts-envelope section
-25. EXAMPLES: none of the new census surfaces need examples (env-gated
+24. EXAMPLES: none of the new census surfaces need examples (env-gated
     tests) — verify godoc doesn't reference them as public API
-26. Release-notes check for v0.4.0: Unreleased section reads coherently
+25. Release-notes check for v0.4.0: Unreleased section reads coherently
     after today's additions (benchmarks, census, lint bump, tripwire)
     ~~34. Post-push: watch the first release-watch scheduled run (04:23 UTC~~ done — release-watch has run green daily (latest 2026-12-01 04:35 UTC, 6 s, gh run list --workflow release-watch.yml)
     tomorrow) for cron placement collisions with flake-update (04:23)
     — both at 04:23/04:17? verify no thundering herd on API limits
     (trivial, one look)
-27. T6 corpus mining from nightly fuzz artifacts (ongoing external)
-28. T1 Renovate install (user GitHub UI) → T7 SHA pinning
-29. P14 mindwalk `sdk/go-crush-data` PR (user go-ahead)
-30. Consider archiving this report + the 15:31 one per docs-health
+26. T6 corpus mining from nightly fuzz artifacts (ongoing external)
+27. T1 Renovate install (user GitHub UI) → T7 SHA pinning
+28. P14 mindwalk `sdk/go-crush-data` PR (user go-ahead)
+29. Consider archiving this report + the 15:31 one per docs-health
     archive discipline at the next pass
-31. `git gc`-style hygiene: 15+ auto-commits ahead — after push,
+30. `git gc`-style hygiene: 15+ auto-commits ahead — after push,
     consider whether the daemon commit messages should carry the plan
     phase for future archaeology (user preference question, low
     priority)
-32. Session retrospective → AGENTS: add the "exclusive machine for
+31. Session retrospective → AGENTS: add the "exclusive machine for
     baselines" rule (e/2) to tooling gotchas
     ~~41. Add exhaustruct_v5's `allow-empty-returns: true`? Currently~~ **Won't implement — no empty-returns struct exists; revisit only if one is added.**
     unnecessary (both types ignored); revisit if new structs appear with
     error-yield idioms
-33. Verify the censusprobe G703 exclusion survives gosec upgrades
+32. Verify the censusprobe G703 exclusion survives gosec upgrades
     (config-level, should; one-line check on next gosec bump)
-34. Double-check FEATURES rows added today survive the next
+33. Double-check FEATURES rows added today survive the next
     check-doc-links `file:line` pass after any line shifts (gate covers
     it, but rows cite functions not lines — fine)
-35. Confirm `scripts/genschema` (concurrent session's new tool) is
+34. Confirm `scripts/genschema` (concurrent session's new tool) is
     covered by the censusprobe-style lint exclusions or passes without
-36. Consider a `make`-free single-command gate alias for humans
+35. Consider a `make`-free single-command gate alias for humans
     (T46 verify-all covers it — review theirs first, avoid two doors)
-37. Record the two-binary lint convergence (go tool v2.13.2 == nix
+36. Record the two-binary lint convergence (go tool v2.13.2 == nix
     v2.13.2) in AGENTS tooling gotchas as resolved-state, not just
     warning-removed
-38. Census kinds `shell_command=5`: so rare that a future histogram
+37. Census kinds `shell_command=5`: so rare that a future histogram
     dropping to 0 would go unnoticed — acceptable, note only
-39. If push happens: verify the fix commit 0842dd1's CI run on origin
+38. If push happens: verify the fix commit 0842dd1's CI run on origin
     turns both matrices green (closing the 33d454d incident record)
     ~~49. Update `docs/planning/...drift-hardening.md` mapping table note~~ **Won't implement — the planning file is a point-in-time snapshot; its mapping note is not maintained.**
     with "P9 evidence prepared; calls pending" if the user defers g/2-3

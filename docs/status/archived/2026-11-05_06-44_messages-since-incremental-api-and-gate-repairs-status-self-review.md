@@ -322,11 +322,11 @@ messages.go:90 / types.go:80 on the current tree.
     field) unless a tailer asks — recorded anti-YAGNI note. 5m doc check.
     ~~47. Evaluate `errors.AsType` migration candidates per go-error-~~ done — no errors.As call exists in the library (rg errors.As *.go, 2026-12-01); nothing to migrate
     modernization (quick erraudit pass on new code). 15m.
-47. Coverage: keep ≥85% gate; current 91.4% local — re-measure after the
+    ~~47. Coverage: keep ≥85% gate; current 91.4% local — re-measure after the~~ done — re-measured 2026-12-02: 90.2% statements in FEATURES
     next feature, not before. (standing)
-48. Retire/annotate status reports older than the last two releases per
+47. Retire/annotate status reports older than the last two releases per
     docs-health ANNOTATE mode. 30m.
-49. File the "date/`T36` ritual" lessons to
+48. File the "date/`T36` ritual" lessons to
     `references/lessons.md` in crush-config if they generalize (commit
     there, not in-session writes). 20m.
 

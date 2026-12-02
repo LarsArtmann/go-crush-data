@@ -126,6 +126,13 @@ lint gate, the test fixtures, or git history.
   count (2026-12-01). The pair is now re-read up to three times and only a
   persistent disagreement fails (`messagesAgreeAcrossShapes`); a count
   mismatch that appears once on a live DB is a writer race, not a bug.
+- **`docs-gates freshness` matches on co-occurring tokens, and a living line
+  feeds only one report item**: rewording a TODO row flipped two green gates
+  on 2026-12-01 (the row was the only match for two different archived
+  items). Keep the report's exact nouns (`scripts/real-data-collect-test.sh`,
+  `knownPartKinds`) on the TODO line, give each harvested item its own line,
+  and judge candidate lines with `docs-gates freshness . --pre-flight` before
+  landing them.
 - **Regenerate bench baselines only on an exclusive tree**: an interleaved
   foreign change (daemon commit, concurrent session) between the
   `-count=6` run and the `tee` poisons the trend's baseline. Let

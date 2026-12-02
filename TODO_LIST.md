@@ -10,21 +10,7 @@ renumbered, and deleting an item retires its ID for good.
 
 ## Medium
 
-- [ ] **T47** Cut **v0.7.0**: push master (local tree is ahead of origin — the
-      ci/cross-platform split and the v0.104.0 support are unpushed), wait for
-      both workflows green on origin per RELEASING.md precondition 4 (the
-      v0.2.0 precedent: tagged before the legs finished = permanently red
-      tag), run the full gate incl. actionlint and the real-DB smoke sweep
-      locally first (five `docs-gates` verdicts + `check-rows` on the moved
-      files, re-run after `buildflow format`), then tag. CHANGELOG `[0.7.0] - 2026-12-01` is ready;
-      the flake-update permissions rewrite (commits to master now) rides
-      along. Source: docs/status/archived/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md (repo state 2026-12-01).
-- [ ] **T48** Post-`v0.7.0` docs-health pass (T33 cadence): TODO_LIST ↔
-      FEATURES ↔ CHANGELOG ↔ reality sync (incl. the coverage number for
-      FEATURES via `go test -cover`), annotate + archive the release-session
-      reports, and re-verify the verify-then-annotate, diff-daemon-commits,
-      and concurrent-session convention rules still hold in AGENTS.md.
-      Source: docs/status/archived/2026-11-05_07-21_release-v0.6.0-cut-and-phase-g-verdict-fix.md §f 6.
+- Nothing yet.
 
 ## Low
 
@@ -127,18 +113,39 @@ renumbered, and deleting an item retires its ID for good.
       installed (depends on T1). 10m — `.github/workflows/*.yml`
 - [ ] **T80** Unify `knownPartKinds` with the part-constant list so the
       real-data tripwire cannot drift from the decoder's discriminators. 15m —
-      `realdata_test.go`. Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 42.
+      `realdata_test.go`. Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 42.
 - [ ] **T81** Generate the fixture DDL columns from the pinned schema snapshot
       instead of hand-editing them at every pin bump. 1h — `testutil_seed_test.go`.
-      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 43.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 43.
 - [ ] **T82** Bump crush-daily to v0.7.0 once the tag is out
       (go-ecosystem-upgrade) and confirm its `MessagePartStats` switch gets a
       `SubAgentReportPart` case. 20m — crush-daily's go.mod.
-      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 14.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 14.
 - [ ] **T83** `annotate.go check-rows --strict` over the 8 older archived
       reports with untouched or partly struck tables (2026-08-15 … 2026-09-08):
       classify each PARTIAL row or ledger-mark it. 30m — `docs/status/archived/`.
-      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 45.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 45.
+- [ ] **T85** Move the AGENTS.md Critical-decisions prose that CHANGELOG
+      already records into `docs/dev/` (headroom under the 220-line budget).
+      20m — `AGENTS.md`.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 44.
+- [ ] **T86** Re-verify the external claims in
+      `docs/ecosystem-implementation-review.md` (dated 2026-09-08): every
+      cited tool's date handling and adoption state. 20m.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 48.
+- [ ] **T87** `scripts/check-root-package-main.sh`: also reject untracked
+      `zz_*` scratch test files, or make the daemon skip them. 20m.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §e 2.
+- [ ] **T88** `scripts/check-vendor-hash.sh`: add a mode that picks the last
+      flake.nix-touching commit itself, closing the no-arg blind spot. 20m.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §e 4.
+- [ ] **T89** `.github/workflows/flake-update.yml` pushes straight to master
+      because GitHub
+      refuses PR creation for the bot. Restore the PR path if the owner
+      grants "Actions can create PRs" (`.github/workflows/flake-update.yml`); until
+      then the commit-to-master path is
+      proven (run 46849476463, 2026-12-02). Owner decision.
+      Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §g 3.
 
 ## External (waiting on GitHub UI, schedules, or upstream)
 
@@ -183,6 +190,9 @@ renumbered, and deleting an item retires its ID for good.
 
 ## Parked (plan-level, tracked in the ecosystem plan — not this repo)
 
+- (repo: cue-policy) allow `matrix:` with an allowlisted `os` list in
+  ci.yml so the windows/macos legs can return from `.github/workflows/cross-platform.yml`.
+  Source: docs/status/archived/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §e 7.
 - (repo: crush-daily) HTML report: Domain-style prose paragraph summarising
   the day's pending todos. Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 12.
 - (repo: crush-daily) add a real-data collect test script,
