@@ -135,6 +135,10 @@ renumbered, and deleting an item retires its ID for good.
       (go-ecosystem-upgrade) and confirm its `MessagePartStats` switch gets a
       `SubAgentReportPart` case. 20m — crush-daily's go.mod.
       Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 14.
+- [ ] **T83** `annotate.go check-rows --strict` over the 8 older archived
+      reports with untouched or partly struck tables (2026-08-15 … 2026-09-08):
+      classify each PARTIAL row or ledger-mark it. 30m — `docs/status/archived/`.
+      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 45.
 
 ## External (waiting on GitHub UI, schedules, or upstream)
 
