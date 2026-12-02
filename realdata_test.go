@@ -242,7 +242,7 @@ func sweepRealSession(t *testing.T, db *DB, session Session, totals *sweepTotals
 // live one Crush is writing to (the session running this test), so the two
 // reads can land either side of an appended part; the pair is re-read a few
 // times and only a persistent disagreement fails.
-func messagesAgreeAcrossShapes(t *testing.T, db *DB, session Session) (rows []Message, sliceParts int) {
+func messagesAgreeAcrossShapes(t *testing.T, db *DB, session Session) ([]Message, int) {
 	t.Helper()
 
 	ctx := context.Background()
@@ -251,16 +251,23 @@ func messagesAgreeAcrossShapes(t *testing.T, db *DB, session Session) (rows []Me
 
 	var last streamedShape
 
+	var lastRows []Message
+
+	lastParts := 0
+
 	for range attempts {
-		rows, sliceParts, last = readBothShapes(t, db, ctx, session)
-		if last.messages == len(rows) && last.parts == sliceParts {
+		rows, sliceParts, streamed := readBothShapes(t, db, ctx, session)
+		if streamed.messages == len(rows) && streamed.parts == sliceParts {
 			return rows, sliceParts
 		}
+
+		lastRows, lastParts, last = rows, sliceParts, streamed
 	}
 
 	t.Fatalf(
-		"IterMessages(%s) streamed %d messages / %d parts, Messages returned %d / %d — the two shapes disagree on %d consecutive reads",
-		session.ID, last.messages, last.parts, len(rows), sliceParts, attempts,
+		"IterMessages(%s) streamed %d messages / %d parts, Messages returned %d / %d"+
+			" — the two shapes disagree on %d consecutive reads",
+		session.ID, last.messages, last.parts, len(lastRows), lastParts, attempts,
 	)
 
 	return nil, 0
