@@ -21,11 +21,11 @@ On every new charmbracelet/crush **stable** release (not nightly):
    contention from a running indexer makes per-DB 60s skips accumulate;
    a 30m run sank that way on 2026-09-08) and update the
    last-verified tag below,
-5. refresh the schema snapshot and its doc:
-   `go run ./scripts/genschema -migrations <clone>/internal/db/migrations
-   > docs/storage-schema-<version>.sql`(rename to the new version), extend
-   the fixture DDL until`TestFixtureSchemaMatchesUpstreamSnapshot`passes,
-   and update`docs/storage-schema-<version>.md`.
+5. refresh the schema snapshot and its doc: run
+   `go run ./scripts/genschema -migrations <clone>/internal/db/migrations`,
+   rename the output to the new version, extend the fixture DDL until
+   `TestFixtureSchemaMatchesUpstreamSnapshot` passes, and update the matching
+   schema markdown page.
 
 A weekly CI job (`.github/workflows/upstream-drift.yml`) runs the drift
 script, and its `release-notice` job opens a tracking issue automatically

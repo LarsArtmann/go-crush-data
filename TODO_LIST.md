@@ -124,6 +124,16 @@ renumbered, and deleting an item retires its ID for good.
       2×3.8M execs clean). ongoing — `.github/workflows/fuzz.yml`
 - [ ] **T7** Pin GitHub action versions via Renovate once the app is
       installed (depends on T1). 10m — `.github/workflows/*.yml`
+- [ ] **T80** Unify `knownPartKinds` with the part-constant list so the
+      real-data tripwire cannot drift from the decoder's discriminators. 15m —
+      `realdata_test.go`. Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 42.
+- [ ] **T81** Generate the fixture DDL columns from the pinned schema snapshot
+      instead of hand-editing them at every pin bump. 1h — `testutil_seed_test.go`.
+      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 43.
+- [ ] **T82** Bump crush-daily to v0.7.0 once the tag is out
+      (go-ecosystem-upgrade) and confirm its `MessagePartStats` switch gets a
+      `SubAgentReportPart` case. 20m — crush-daily's go.mod.
+      Source: docs/status/2026-12-01_19-57_upstream-v0.104.0-buildflow-sweep-and-docs-archive.md §f 14.
 
 ## External (waiting on GitHub UI, schedules, or upstream)
 
@@ -170,7 +180,9 @@ renumbered, and deleting an item retires its ID for good.
 
 - (repo: crush-daily) HTML report: Domain-style prose paragraph summarising
   the day's pending todos. Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 12.
-- (repo: crush-daily) add a real-data collect test script under its scripts/ dir (its e/4).
+- (repo: crush-daily) add a real-data collect test script,
+  scripts/real-data-collect-test.sh, under its scripts/ dir (crush-daily
+  backlog item; its e/4).
   Source: docs/status/archived/2026-08-16_08-50_todo-t8-adoption-in-crush-daily.md §f 17.
 - (repo: crush-daily) make the report's TodoStats panel sortable (completed
   vs pending vs in-progress order; report.templ).
