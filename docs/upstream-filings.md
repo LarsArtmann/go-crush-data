@@ -6,7 +6,7 @@ what was filed where and why. Filed things also live in the target repos;
 this file is our own bookkeeping. Update it on every filing and on every
 state change observed via `scripts/check-upstream-status.sh`.
 
-Campaign context: [status/2026-09-08_filing-campaign-plan.md](status/2026-09-08_filing-campaign-plan.md).
+Campaign context: [status/archived/2026-09-08_filing-campaign-plan.md](status/archived/2026-09-08_filing-campaign-plan.md).
 
 | When       | Where                          | Kind               | Subject / link                                                                                                          | State (last observed)                                                                                                                                                                        |
 | ---------- | ------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
